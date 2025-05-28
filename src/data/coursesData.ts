@@ -98,10 +98,10 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Node.js Documentation", url: "#", type: "Documentation" }
     ],
     paidResources: [
-      { name: "The Complete Web Developer Course", url: "#", platform: "Udemy", price: "$89" },
-      { name: "Frontend Masters Subscription", url: "#", platform: "Frontend Masters", price: "$39/month" },
-      { name: "Pluralsight Web Development Path", url: "#", platform: "Pluralsight", price: "$29/month" },
-      { name: "The Odin Project Premium", url: "#", platform: "The Odin Project", price: "$15/month" }
+      { name: "The Complete Web Developer Course", url: "#", type: "Course", platform: "Udemy", price: "$89" },
+      { name: "Frontend Masters Subscription", url: "#", type: "Subscription", platform: "Frontend Masters", price: "$39/month" },
+      { name: "Pluralsight Web Development Path", url: "#", type: "Course", platform: "Pluralsight", price: "$29/month" },
+      { name: "The Odin Project Premium", url: "#", type: "Subscription", platform: "The Odin Project", price: "$15/month" }
     ],
     certifications: [
       { name: "AWS Certified Developer", provider: "Amazon", level: "Professional" },
@@ -190,8 +190,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "StatQuest YouTube", url: "#", type: "Video" }
     ],
     paidResources: [
-      { name: "DataCamp Subscription", url: "#", platform: "DataCamp", price: "$35/month" },
-      { name: "Udacity Data Science Nanodegree", url: "#", platform: "Udacity", price: "$399/month" }
+      { name: "DataCamp Subscription", url: "#", type: "Subscription", platform: "DataCamp", price: "$35/month" },
+      { name: "Udacity Data Science Nanodegree", url: "#", type: "Course", platform: "Udacity", price: "$399/month" }
     ],
     certifications: [
       { name: "IBM Data Science Professional", provider: "IBM", level: "Professional" },
@@ -279,8 +279,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "TensorFlow Tutorials", url: "#", type: "Tutorial" }
     ],
     paidResources: [
-      { name: "DeepLearning.ai Specialization", url: "#", platform: "Coursera", price: "$49/month" },
-      { name: "Udacity AI Nanodegree", url: "#", platform: "Udacity", price: "$399/month" }
+      { name: "DeepLearning.ai Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
+      { name: "Udacity AI Nanodegree", url: "#", type: "Course", platform: "Udacity", price: "$399/month" }
     ],
     certifications: [
       { name: "TensorFlow Developer Certificate", provider: "Google", level: "Professional" },
@@ -368,8 +368,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "SANS Reading Room", url: "#", type: "Research" }
     ],
     paidResources: [
-      { name: "Offensive Security Training", url: "#", platform: "OffSec", price: "$1499" },
-      { name: "SANS Training", url: "#", platform: "SANS", price: "$7000+" }
+      { name: "Offensive Security Training", url: "#", type: "Course", platform: "OffSec", price: "$1499" },
+      { name: "SANS Training", url: "#", type: "Course", platform: "SANS", price: "$7000+" }
     ],
     certifications: [
       { name: "CISSP", provider: "ISC2", level: "Professional" },
@@ -458,8 +458,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "iOS Developer Documentation", url: "#", type: "Documentation" }
     ],
     paidResources: [
-      { name: "The Complete React Native Course", url: "#", platform: "Udemy", price: "$94" },
-      { name: "Flutter & Dart Course", url: "#", platform: "Udemy", price: "$84" }
+      { name: "The Complete React Native Course", url: "#", type: "Course", platform: "Udemy", price: "$94" },
+      { name: "Flutter & Dart Course", url: "#", type: "Course", platform: "Udemy", price: "$84" }
     ],
     certifications: [
       { name: "Google Associate Android Developer", provider: "Google", level: "Associate" },
@@ -547,8 +547,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Cloud Architecture Center", url: "#", type: "Documentation" }
     ],
     paidResources: [
-      { name: "AWS Certified Solutions Architect", url: "#", platform: "AWS", price: "$150" },
-      { name: "A Cloud Guru Subscription", url: "#", platform: "A Cloud Guru", price: "$35/month" }
+      { name: "AWS Certified Solutions Architect", url: "#", type: "Course", platform: "AWS", price: "$150" },
+      { name: "A Cloud Guru Subscription", url: "#", type: "Subscription", platform: "A Cloud Guru", price: "$35/month" }
     ],
     certifications: [
       { name: "AWS Solutions Architect", provider: "Amazon", level: "Professional" },
@@ -637,8 +637,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "OpenZeppelin Docs", url: "#", type: "Documentation" }
     ],
     paidResources: [
-      { name: "ConsenSys Academy", url: "#", platform: "ConsenSys", price: "$995" },
-      { name: "Blockchain Specialization", url: "#", platform: "Coursera", price: "$49/month" }
+      { name: "ConsenSys Academy", url: "#", type: "Course", platform: "ConsenSys", price: "$995" },
+      { name: "Blockchain Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" }
     ],
     certifications: [
       { name: "Certified Blockchain Developer", provider: "CBA", level: "Professional" },
@@ -726,8 +726,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Game Development Patterns", url: "#", type: "Book" }
     ],
     paidResources: [
-      { name: "Complete Unity Developer", url: "#", platform: "Udemy", price: "$94" },
-      { name: "Unreal Engine Masterclass", url: "#", platform: "Udemy", price: "$84" }
+      { name: "Complete Unity Developer", url: "#", type: "Course", platform: "Udemy", price: "$94" },
+      { name: "Unreal Engine Masterclass", url: "#", type: "Course", platform: "Udemy", price: "$84" }
     ],
     certifications: [
       { name: "Unity Certified Developer", provider: "Unity", level: "Professional" },
@@ -815,8 +815,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "DevOps Roadmap", url: "#", type: "Roadmap" }
     ],
     paidResources: [
-      { name: "DevOps Engineer Bootcamp", url: "#", platform: "Udemy", price: "$89" },
-      { name: "Linux Academy DevOps", url: "#", platform: "A Cloud Guru", price: "$35/month" }
+      { name: "DevOps Engineer Bootcamp", url: "#", type: "Course", platform: "Udemy", price: "$89" },
+      { name: "Linux Academy DevOps", url: "#", type: "Course", platform: "A Cloud Guru", price: "$35/month" }
     ],
     certifications: [
       { name: "Docker Certified Associate", provider: "Docker", level: "Associate" },
@@ -905,8 +905,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "UX Mastery Blog", url: "#", type: "Blog" }
     ],
     paidResources: [
-      { name: "UX/UI Design Bootcamp", url: "#", platform: "Udemy", price: "$94" },
-      { name: "Interaction Design Foundation", url: "#", platform: "IxDF", price: "$16/month" }
+      { name: "UX/UI Design Bootcamp", url: "#", type: "Course", platform: "Udemy", price: "$94" },
+      { name: "Interaction Design Foundation", url: "#", type: "Subscription", platform: "IxDF", price: "$16/month" }
     ],
     certifications: [
       { name: "Google UX Design Certificate", provider: "Google", level: "Professional" },
@@ -995,8 +995,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Software Engineering Blogs", url: "#", type: "Blog" }
     ],
     paidResources: [
-      { name: "Software Engineering Fundamentals", url: "#", platform: "Pluralsight", price: "$29/month" },
-      { name: "System Design Interview Course", url: "#", platform: "Educative", price: "$79" }
+      { name: "Software Engineering Fundamentals", url: "#", type: "Course", platform: "Pluralsight", price: "$29/month" },
+      { name: "System Design Interview Course", url: "#", type: "Course", platform: "Educative", price: "$79" }
     ],
     certifications: [
       { name: "Oracle Java Certification", provider: "Oracle", level: "Professional" },
@@ -1085,8 +1085,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "SQL Practice", url: "#", type: "Platform" }
     ],
     paidResources: [
-      { name: "Oracle Database Administration", url: "#", platform: "Oracle University", price: "$4000" },
-      { name: "Microsoft SQL Server Training", url: "#", platform: "Microsoft", price: "$2000" }
+      { name: "Oracle Database Administration", url: "#", type: "Course", platform: "Oracle University", price: "$4000" },
+      { name: "Microsoft SQL Server Training", url: "#", type: "Course", platform: "Microsoft", price: "$2000" }
     ],
     certifications: [
       { name: "Oracle Database Administrator", provider: "Oracle", level: "Professional" },
@@ -1175,8 +1175,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Quantum Country", url: "#", type: "Interactive" }
     ],
     paidResources: [
-      { name: "Quantum Computing Specialization", url: "#", platform: "Coursera", price: "$49/month" },
-      { name: "Quantum Computing Bootcamp", url: "#", platform: "Udemy", price: "$149" }
+      { name: "Quantum Computing Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
+      { name: "Quantum Computing Bootcamp", url: "#", type: "Course", platform: "Udemy", price: "$149" }
     ],
     certifications: [
       { name: "IBM Quantum Developer", provider: "IBM", level: "Professional" },
@@ -1264,8 +1264,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Robotics System Toolbox", url: "#", type: "Documentation" }
     ],
     paidResources: [
-      { name: "Robotics Specialization", url: "#", platform: "Coursera", price: "$49/month" },
-      { name: "Advanced Robotics Course", url: "#", platform: "edX", price: "$99" }
+      { name: "Robotics Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
+      { name: "Advanced Robotics Course", url: "#", type: "Course", platform: "edX", price: "$99" }
     ],
     certifications: [
       { name: "Certified Robotics Engineer", provider: "IEEE", level: "Professional" },
@@ -1353,8 +1353,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Moz SEO Learning Center", url: "#", type: "Guide" }
     ],
     paidResources: [
-      { name: "Digital Marketing Specialization", url: "#", platform: "Coursera", price: "$39/month" },
-      { name: "Advanced Digital Marketing", url: "#", platform: "Udemy", price: "$79" }
+      { name: "Digital Marketing Specialization", url: "#", type: "Course", platform: "Coursera", price: "$39/month" },
+      { name: "Advanced Digital Marketing", url: "#", type: "Course", platform: "Udemy", price: "$79" }
     ],
     certifications: [
       { name: "Google Ads Certification", provider: "Google", level: "Professional" },
@@ -1443,8 +1443,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Lean Startup Methodology", url: "#", type: "Framework" }
     ],
     paidResources: [
-      { name: "Product Management Certificate", url: "#", platform: "UC Berkeley", price: "$2500" },
-      { name: "Product Management Course", url: "#", platform: "Udacity", price: "$399/month" }
+      { name: "Product Management Certificate", url: "#", type: "Course", platform: "UC Berkeley", price: "$2500" },
+      { name: "Product Management Course", url: "#", type: "Course", platform: "Udacity", price: "$399/month" }
     ],
     certifications: [
       { name: "Certified Product Manager", provider: "Product School", level: "Professional" },
@@ -1532,8 +1532,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Financial APIs Guide", url: "#", type: "Guide" }
     ],
     paidResources: [
-      { name: "FinTech Specialization", url: "#", platform: "Coursera", price: "$49/month" },
-      { name: "Blockchain in Finance", url: "#", platform: "edX", price: "$149" }
+      { name: "FinTech Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
+      { name: "Blockchain in Finance", url: "#", type: "Course", platform: "edX", price: "$149" }
     ],
     certifications: [
       { name: "Certified FinTech Professional", provider: "FinTech Institute", level: "Professional" },
@@ -1621,8 +1621,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "EdX Course Creation", url: "#", type: "Guide" }
     ],
     paidResources: [
-      { name: "Educational Technology Specialization", url: "#", platform: "Coursera", price: "$39/month" },
-      { name: "Learning Experience Design", url: "#", platform: "Udemy", price: "$89" }
+      { name: "Educational Technology Specialization", url: "#", type: "Course", platform: "Coursera", price: "$39/month" },
+      { name: "Learning Experience Design", url: "#", type: "Course", platform: "Udemy", price: "$89" }
     ],
     certifications: [
       { name: "Google for Education Certified", provider: "Google", level: "Professional" },
@@ -1710,8 +1710,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "WHO Digital Health", url: "#", type: "Platform" }
     ],
     paidResources: [
-      { name: "Health Informatics Specialization", url: "#", platform: "Coursera", price: "$49/month" },
-      { name: "Digital Health Course", url: "#", platform: "edX", price: "$199" }
+      { name: "Health Informatics Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
+      { name: "Digital Health Course", url: "#", type: "Course", platform: "edX", price: "$199" }
     ],
     certifications: [
       { name: "Certified Health Data Analyst", provider: "AHIMA", level: "Professional" },
@@ -1799,8 +1799,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Open Agriculture Data", url: "#", type: "Dataset" }
     ],
     paidResources: [
-      { name: "Precision Agriculture Specialization", url: "#", platform: "Coursera", price: "$39/month" },
-      { name: "Agricultural Technology Course", url: "#", platform: "Udemy", price: "$79" }
+      { name: "Precision Agriculture Specialization", url: "#", type: "Course", platform: "Coursera", price: "$39/month" },
+      { name: "Agricultural Technology Course", url: "#", type: "Course", platform: "Udemy", price: "$79" }
     ],
     certifications: [
       { name: "Certified Precision Agriculture", provider: "American Society of Agronomy", level: "Professional" },
@@ -1888,8 +1888,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Wind Energy Handbook", url: "#", type: "Book" }
     ],
     paidResources: [
-      { name: "Renewable Energy Specialization", url: "#", platform: "Coursera", price: "$49/month" },
-      { name: "Solar Energy Engineering", url: "#", platform: "edX", price: "$149" }
+      { name: "Renewable Energy Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
+      { name: "Solar Energy Engineering", url: "#", type: "Course", platform: "edX", price: "$149" }
     ],
     certifications: [
       { name: "Certified Energy Manager", provider: "Association of Energy Engineers", level: "Professional" },
@@ -1977,8 +1977,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "SpaceX Falcon User's Guide", url: "#", type: "Guide" }
     ],
     paidResources: [
-      { name: "Introduction to Aerospace Engineering", url: "#", platform: "Coursera", price: "$49/month" },
-      { name: "Satellite Technology Course", url: "#", platform: "edX", price: "$199" }
+      { name: "Introduction to Aerospace Engineering", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
+      { name: "Satellite Technology Course", url: "#", type: "Course", platform: "edX", price: "$199" }
     ],
     certifications: [
       { name: "Systems Engineering Professional", provider: "INCOSE", level: "Professional" },
@@ -2066,8 +2066,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Pixar in a Box", url: "#", type: "Interactive" }
     ],
     paidResources: [
-      { name: "3D Animation Specialization", url: "#", platform: "Coursera", price: "$49/month" },
-      { name: "Maya Complete Course", url: "#", platform: "Udemy", price: "$149" }
+      { name: "3D Animation Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
+      { name: "Maya Complete Course", url: "#", type: "Course", platform: "Udemy", price: "$149" }
     ],
     certifications: [
       { name: "Autodesk Maya Certified", provider: "Autodesk", level: "Professional" },
@@ -2155,8 +2155,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Rosalind Problems", url: "#", type: "Practice" }
     ],
     paidResources: [
-      { name: "Bioinformatics Specialization", url: "#", platform: "Coursera", price: "$49/month" },
-      { name: "Computational Biology Course", url: "#", platform: "edX", price: "$149" }
+      { name: "Bioinformatics Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
+      { name: "Computational Biology Course", url: "#", type: "Course", platform: "edX", price: "$149" }
     ],
     certifications: [
       { name: "Certified Bioinformatics Professional", provider: "ISCB", level: "Professional" },
@@ -2244,8 +2244,8 @@ export const coursesData: Record<string, CourseData> = {
       { name: "Green Technology Guide", url: "#", type: "Guide" }
     ],
     paidResources: [
-      { name: "Environmental Engineering Specialization", url: "#", platform: "Coursera", price: "$49/month" },
-      { name: "Sustainable Technology Course", url: "#", platform: "edX", price: "$99" }
+      { name: "Environmental Engineering Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
+      { name: "Sustainable Technology Course", url: "#", type: "Course", platform: "edX", price: "$99" }
     ],
     certifications: [
       { name: "Environmental Engineer", provider: "NCEES", level: "Professional" },
