@@ -5,132 +5,21 @@ import { Search, ArrowRight, Clock, Users, Star } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { coursesData } from "@/data/coursesData";
 
 const Courses = () => {
   const [searchTerm, setSearchTerm] = useState("");
 
-  const courses = [
-    {
-      id: "web-development",
-      title: "Web Development",
-      description: "Full-stack web development with modern frameworks and technologies",
-      duration: "6-8 months",
-      level: "Beginner to Advanced",
-      popularity: 95,
-      color: "from-blue-500 to-cyan-500",
-      skills: ["HTML/CSS", "JavaScript", "React", "Node.js", "Databases"]
-    },
-    {
-      id: "data-science",
-      title: "Data Science & Analytics",
-      description: "Extract insights from data using statistical methods and machine learning",
-      duration: "8-10 months",
-      level: "Intermediate",
-      popularity: 92,
-      color: "from-purple-500 to-pink-500",
-      skills: ["Python", "Statistics", "Machine Learning", "Data Visualization", "SQL"]
-    },
-    {
-      id: "machine-learning",
-      title: "Machine Learning & AI",
-      description: "Build intelligent systems using artificial intelligence and ML algorithms",
-      duration: "10-12 months",
-      level: "Advanced",
-      popularity: 88,
-      color: "from-green-500 to-emerald-500",
-      skills: ["Python", "TensorFlow", "Deep Learning", "Neural Networks", "Computer Vision"]
-    },
-    {
-      id: "cybersecurity",
-      title: "Cybersecurity",
-      description: "Protect systems and networks from digital threats and vulnerabilities",
-      duration: "6-9 months",
-      level: "Intermediate",
-      popularity: 85,
-      color: "from-red-500 to-orange-500",
-      skills: ["Network Security", "Ethical Hacking", "Cryptography", "Risk Assessment", "Incident Response"]
-    },
-    {
-      id: "mobile-development",
-      title: "Mobile App Development",
-      description: "Create native and cross-platform mobile applications",
-      duration: "5-7 months",
-      level: "Beginner to Advanced",
-      popularity: 82,
-      color: "from-indigo-500 to-purple-500",
-      skills: ["React Native", "Flutter", "iOS", "Android", "Mobile UI/UX"]
-    },
-    {
-      id: "cloud-computing",
-      title: "Cloud Computing",
-      description: "Design and manage scalable cloud infrastructure and services",
-      duration: "7-9 months",
-      level: "Intermediate",
-      popularity: 90,
-      color: "from-teal-500 to-cyan-500",
-      skills: ["AWS", "Azure", "Docker", "Kubernetes", "DevOps", "Microservices"]
-    },
-    {
-      id: "blockchain",
-      title: "Blockchain Development",
-      description: "Build decentralized applications and smart contracts",
-      duration: "6-8 months",
-      level: "Advanced",
-      popularity: 75,
-      color: "from-yellow-500 to-orange-500",
-      skills: ["Solidity", "Web3", "Smart Contracts", "DeFi", "Cryptocurrency"]
-    },
-    {
-      id: "game-development",
-      title: "Game Development",
-      description: "Create engaging games for various platforms and devices",
-      duration: "8-10 months",
-      level: "Intermediate",
-      popularity: 78,
-      color: "from-pink-500 to-rose-500",
-      skills: ["Unity", "C#", "Game Physics", "3D Graphics", "Game Design"]
-    },
-    {
-      id: "devops",
-      title: "DevOps Engineering",
-      description: "Streamline development and operations with automation and CI/CD",
-      duration: "6-8 months",
-      level: "Intermediate",
-      popularity: 87,
-      color: "from-blue-600 to-indigo-600",
-      skills: ["Jenkins", "Docker", "Kubernetes", "Infrastructure as Code", "Monitoring"]
-    },
-    {
-      id: "ui-ux-design",
-      title: "UI/UX Design",
-      description: "Design user-centered interfaces and experiences",
-      duration: "4-6 months",
-      level: "Beginner to Intermediate",
-      popularity: 80,
-      color: "from-violet-500 to-purple-500",
-      skills: ["Figma", "User Research", "Prototyping", "Design Systems", "Usability Testing"]
-    },
-    {
-      id: "software-engineering",
-      title: "Software Engineering",
-      description: "Build robust, scalable software systems and applications",
-      duration: "8-12 months",
-      level: "Intermediate to Advanced",
-      popularity: 93,
-      color: "from-slate-600 to-gray-600",
-      skills: ["System Design", "Software Architecture", "Design Patterns", "Testing", "Code Quality"]
-    },
-    {
-      id: "database-administration",
-      title: "Database Administration",
-      description: "Manage and optimize database systems for performance and reliability",
-      duration: "5-7 months",
-      level: "Intermediate",
-      popularity: 72,
-      color: "from-emerald-500 to-teal-500",
-      skills: ["SQL", "Database Design", "Performance Tuning", "Backup & Recovery", "Data Modeling"]
-    }
-  ];
+  const courses = Object.entries(coursesData).map(([id, data]) => ({
+    id,
+    title: data.title,
+    description: data.description,
+    duration: data.duration,
+    level: data.level,
+    popularity: Math.round(data.rating * 20), // Convert rating to percentage
+    color: data.color,
+    skills: data.advancedSkills.slice(0, 5) // Show first 5 skills
+  }));
 
   const filteredCourses = courses.filter(course =>
     course.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
