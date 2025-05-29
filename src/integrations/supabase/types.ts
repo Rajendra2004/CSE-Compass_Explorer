@@ -9,16 +9,171 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
-      [_ in never]: never
+      course_resources: {
+        Row: {
+          course_key: string
+          created_at: string | null
+          created_by: string | null
+          id: string
+          is_free: boolean | null
+          name: string
+          platform: string | null
+          price: string | null
+          type: string
+          url: string | null
+        }
+        Insert: {
+          course_key: string
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          is_free?: boolean | null
+          name: string
+          platform?: string | null
+          price?: string | null
+          type: string
+          url?: string | null
+        }
+        Update: {
+          course_key?: string
+          created_at?: string | null
+          created_by?: string | null
+          id?: string
+          is_free?: boolean | null
+          name?: string
+          platform?: string | null
+          price?: string | null
+          type?: string
+          url?: string | null
+        }
+        Relationships: []
+      }
+      courses: {
+        Row: {
+          color: string | null
+          course_key: string
+          created_at: string | null
+          created_by: string | null
+          description: string | null
+          duration: string | null
+          id: string
+          level: string | null
+          rating: number | null
+          students: number | null
+          title: string
+          updated_at: string | null
+        }
+        Insert: {
+          color?: string | null
+          course_key: string
+          created_at?: string | null
+          created_by?: string | null
+          description?: string | null
+          duration?: string | null
+          id?: string
+          level?: string | null
+          rating?: number | null
+          students?: number | null
+          title: string
+          updated_at?: string | null
+        }
+        Update: {
+          color?: string | null
+          course_key?: string
+          created_at?: string | null
+          created_by?: string | null
+          description?: string | null
+          duration?: string | null
+          id?: string
+          level?: string | null
+          rating?: number | null
+          students?: number | null
+          title?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          created_at: string | null
+          email: string | null
+          full_name: string | null
+          id: string
+          updated_at: string | null
+        }
+        Insert: {
+          created_at?: string | null
+          email?: string | null
+          full_name?: string | null
+          id: string
+          updated_at?: string | null
+        }
+        Update: {
+          created_at?: string | null
+          email?: string | null
+          full_name?: string | null
+          id?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      user_course_selections: {
+        Row: {
+          course_id: string
+          id: string
+          selected_at: string | null
+          user_id: string
+        }
+        Insert: {
+          course_id: string
+          id?: string
+          selected_at?: string | null
+          user_id: string
+        }
+        Update: {
+          course_id?: string
+          id?: string
+          selected_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string | null
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _user_id: string
+          _role: Database["public"]["Enums"]["app_role"]
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -133,6 +288,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "user"],
+    },
   },
 } as const
