@@ -124,7 +124,15 @@ export const progressService = {
       return null;
     }
 
-    return data;
+    if (!data) {
+      return null;
+    }
+
+    // Type assertion to ensure status is correctly typed
+    return {
+      ...data,
+      status: data.status as 'started' | 'in_progress' | 'completed'
+    } as UserCourseProgress;
   },
 
   // Start a course
@@ -196,6 +204,12 @@ export const progressService = {
       return [];
     }
 
-    return data || [];
+    if (!data) return [];
+
+    // Type assertion to ensure status is correctly typed for all items
+    return data.map(item => ({
+      ...item,
+      status: item.status as 'started' | 'in_progress' | 'completed'
+    })) as UserCourseProgress[];
   },
 };
