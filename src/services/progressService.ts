@@ -1,0 +1,201 @@
+
+import { supabase } from "@/integrations/supabase/client";
+
+export interface UserStreak {
+  id: string;
+  user_id: string;
+  streak_date: string;
+  dsa_questions_solved: number;
+  dbms_topics_completed: number;
+  os_topics_completed: number;
+  cn_topics_completed: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface UserCourseProgress {
+  id: string;
+  user_id: string;
+  course_id: string;
+  status: 'started' | 'in_progress' | 'completed';
+  progress_percentage: number;
+  started_at: string;
+  last_accessed: string;
+  completed_at?: string;
+}
+
+export const progressService = {
+  // Get or create today's streak record
+  async getTodayStreak(): Promise<UserStreak | null> {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return null;
+
+    const today = new Date().toISOString().split('T')[0];
+    
+    const { data, error } = await supabase
+      .from('user_streaks')
+      .select('*')
+      .eq('user_id', user.id)
+      .eq('streak_date', today)
+      .single();
+
+    if (error && error.code !== 'PGRST116') {
+      console.error('Error fetching streak:', error);
+      return null;
+    }
+
+    if (!data) {
+      // Create today's streak record
+      const { data: newStreak, error: createError } = await supabase
+        .from('user_streaks')
+        .insert({
+          user_id: user.id,
+          streak_date: today,
+        })
+        .select()
+        .single();
+
+      if (createError) {
+        console.error('Error creating streak:', createError);
+        return null;
+      }
+
+      return newStreak;
+    }
+
+    return data;
+  },
+
+  // Update streak with completed topics
+  async updateStreak(updates: Partial<Pick<UserStreak, 'dsa_questions_solved' | 'dbms_topics_completed' | 'os_topics_completed' | 'cn_topics_completed'>>): Promise<boolean> {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return false;
+
+    const today = new Date().toISOString().split('T')[0];
+
+    const { error } = await supabase
+      .from('user_streaks')
+      .upsert({
+        user_id: user.id,
+        streak_date: today,
+        ...updates,
+        updated_at: new Date().toISOString(),
+      });
+
+    if (error) {
+      console.error('Error updating streak:', error);
+      return false;
+    }
+
+    return true;
+  },
+
+  // Get current streak count
+  async getCurrentStreak(): Promise<number> {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return 0;
+
+    const { data, error } = await supabase.rpc('get_current_streak', {
+      user_uuid: user.id
+    });
+
+    if (error) {
+      console.error('Error getting current streak:', error);
+      return 0;
+    }
+
+    return data || 0;
+  },
+
+  // Get or create course progress
+  async getCourseProgress(courseId: string): Promise<UserCourseProgress | null> {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return null;
+
+    const { data, error } = await supabase
+      .from('user_course_progress')
+      .select('*')
+      .eq('user_id', user.id)
+      .eq('course_id', courseId)
+      .single();
+
+    if (error && error.code !== 'PGRST116') {
+      console.error('Error fetching course progress:', error);
+      return null;
+    }
+
+    return data;
+  },
+
+  // Start a course
+  async startCourse(courseId: string): Promise<boolean> {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return false;
+
+    const { error } = await supabase
+      .from('user_course_progress')
+      .upsert({
+        user_id: user.id,
+        course_id: courseId,
+        status: 'started',
+        progress_percentage: 0,
+        last_accessed: new Date().toISOString(),
+      });
+
+    if (error) {
+      console.error('Error starting course:', error);
+      return false;
+    }
+
+    return true;
+  },
+
+  // Update course progress
+  async updateCourseProgress(courseId: string, progressPercentage: number): Promise<boolean> {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return false;
+
+    const status = progressPercentage === 100 ? 'completed' : 'in_progress';
+    const updates: any = {
+      user_id: user.id,
+      course_id: courseId,
+      status,
+      progress_percentage: progressPercentage,
+      last_accessed: new Date().toISOString(),
+    };
+
+    if (progressPercentage === 100) {
+      updates.completed_at = new Date().toISOString();
+    }
+
+    const { error } = await supabase
+      .from('user_course_progress')
+      .upsert(updates);
+
+    if (error) {
+      console.error('Error updating course progress:', error);
+      return false;
+    }
+
+    return true;
+  },
+
+  // Get all user's course progress
+  async getAllCourseProgress(): Promise<UserCourseProgress[]> {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return [];
+
+    const { data, error } = await supabase
+      .from('user_course_progress')
+      .select('*')
+      .eq('user_id', user.id)
+      .order('last_accessed', { ascending: false });
+
+    if (error) {
+      console.error('Error fetching all course progress:', error);
+      return [];
+    }
+
+    return data || [];
+  },
+};

@@ -117,6 +117,39 @@ export type Database = {
         }
         Relationships: []
       }
+      user_course_progress: {
+        Row: {
+          completed_at: string | null
+          course_id: string
+          id: string
+          last_accessed: string
+          progress_percentage: number | null
+          started_at: string
+          status: string
+          user_id: string
+        }
+        Insert: {
+          completed_at?: string | null
+          course_id: string
+          id?: string
+          last_accessed?: string
+          progress_percentage?: number | null
+          started_at?: string
+          status?: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string | null
+          course_id?: string
+          id?: string
+          last_accessed?: string
+          progress_percentage?: number | null
+          started_at?: string
+          status?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       user_course_selections: {
         Row: {
           course_id: string
@@ -159,11 +192,51 @@ export type Database = {
         }
         Relationships: []
       }
+      user_streaks: {
+        Row: {
+          cn_topics_completed: number | null
+          created_at: string
+          dbms_topics_completed: number | null
+          dsa_questions_solved: number | null
+          id: string
+          os_topics_completed: number | null
+          streak_date: string
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          cn_topics_completed?: number | null
+          created_at?: string
+          dbms_topics_completed?: number | null
+          dsa_questions_solved?: number | null
+          id?: string
+          os_topics_completed?: number | null
+          streak_date?: string
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          cn_topics_completed?: number | null
+          created_at?: string
+          dbms_topics_completed?: number | null
+          dsa_questions_solved?: number | null
+          id?: string
+          os_topics_completed?: number | null
+          streak_date?: string
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
+      get_current_streak: {
+        Args: { user_uuid: string }
+        Returns: number
+      }
       has_role: {
         Args: {
           _user_id: string
