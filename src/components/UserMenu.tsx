@@ -1,7 +1,7 @@
 
-import { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
-import { User, LogOut, Settings } from "lucide-react";
+import { User, LogOut } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -14,8 +14,10 @@ import { useAuth } from "@/contexts/AuthContext";
 import { useToast } from "@/hooks/use-toast";
 
 const UserMenu = () => {
-  const { user, signOut } = useAuth();
+  const { user, signOut, isLoading } = useAuth();
   const { toast } = useToast();
+
+  console.log('UserMenu render - user:', user?.email, 'isLoading:', isLoading);
 
   const handleSignOut = async () => {
     try {
@@ -33,6 +35,16 @@ const UserMenu = () => {
     }
   };
 
+  // Show loading state
+  if (isLoading) {
+    return (
+      <Button variant="outline" size="sm" disabled>
+        Loading...
+      </Button>
+    );
+  }
+
+  // Show sign in button for non-authenticated users
   if (!user) {
     return (
       <Link to="/auth">
@@ -43,6 +55,7 @@ const UserMenu = () => {
     );
   }
 
+  // Show user menu for authenticated users
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
