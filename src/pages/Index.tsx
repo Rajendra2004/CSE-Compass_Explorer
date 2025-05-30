@@ -1,7 +1,7 @@
+
 import React from "react";
 import { Link } from "react-router-dom";
 import { Rocket } from "lucide-react";
-import ProtectedRoute from "@/components/ProtectedRoute";
 import UserDashboard from "@/components/UserDashboard";
 import { useAuth } from "@/contexts/AuthContext";
 
