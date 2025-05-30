@@ -10,6 +10,8 @@ import Index from "./pages/Index";
 import Courses from "./pages/Courses";
 import CourseDetail from "./pages/CourseDetail";
 import DSA from "./pages/DSA";
+import DSATopics from "./pages/DSATopics";
+import DSATopicDetail from "./pages/DSATopicDetail";
 import Auth from "./pages/Auth";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
@@ -31,6 +33,8 @@ const App: React.FC = () => {
                 <Route path="/courses" element={<Courses />} />
                 <Route path="/courses/:courseId" element={<CourseDetail />} />
                 <Route path="/dsa" element={<DSA />} />
+                <Route path="/dsa/topics" element={<DSATopics />} />
+                <Route path="/dsa/topics/:topicId" element={<DSATopicDetail />} />
                 <Route path="/auth" element={<Auth />} />
                 <Route path="*" element={<NotFound />} />
               </Routes>

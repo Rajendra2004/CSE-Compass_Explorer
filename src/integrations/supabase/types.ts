@@ -93,6 +93,101 @@ export type Database = {
         }
         Relationships: []
       }
+      dsa_questions: {
+        Row: {
+          company_tags: string[] | null
+          concepts: string[] | null
+          created_at: string
+          description: string | null
+          difficulty: string
+          hints: string[] | null
+          id: string
+          leetcode_number: number | null
+          leetcode_url: string | null
+          solution_approach: string | null
+          space_complexity: string | null
+          time_complexity: string | null
+          title: string
+          topic_id: string | null
+        }
+        Insert: {
+          company_tags?: string[] | null
+          concepts?: string[] | null
+          created_at?: string
+          description?: string | null
+          difficulty: string
+          hints?: string[] | null
+          id?: string
+          leetcode_number?: number | null
+          leetcode_url?: string | null
+          solution_approach?: string | null
+          space_complexity?: string | null
+          time_complexity?: string | null
+          title: string
+          topic_id?: string | null
+        }
+        Update: {
+          company_tags?: string[] | null
+          concepts?: string[] | null
+          created_at?: string
+          description?: string | null
+          difficulty?: string
+          hints?: string[] | null
+          id?: string
+          leetcode_number?: number | null
+          leetcode_url?: string | null
+          solution_approach?: string | null
+          space_complexity?: string | null
+          time_complexity?: string | null
+          title?: string
+          topic_id?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "dsa_questions_topic_id_fkey"
+            columns: ["topic_id"]
+            isOneToOne: false
+            referencedRelation: "dsa_topics"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      dsa_topics: {
+        Row: {
+          category: string
+          color: string | null
+          created_at: string
+          description: string | null
+          difficulty: string
+          icon: string | null
+          id: string
+          order_index: number | null
+          title: string
+        }
+        Insert: {
+          category: string
+          color?: string | null
+          created_at?: string
+          description?: string | null
+          difficulty: string
+          icon?: string | null
+          id?: string
+          order_index?: number | null
+          title: string
+        }
+        Update: {
+          category?: string
+          color?: string | null
+          created_at?: string
+          description?: string | null
+          difficulty?: string
+          icon?: string | null
+          id?: string
+          order_index?: number | null
+          title?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string | null
@@ -171,6 +266,53 @@ export type Database = {
         }
         Relationships: []
       }
+      user_question_progress: {
+        Row: {
+          attempts: number | null
+          created_at: string
+          id: string
+          last_attempted: string | null
+          notes: string | null
+          question_id: string | null
+          solved_at: string | null
+          status: string
+          time_taken_minutes: number | null
+          user_id: string
+        }
+        Insert: {
+          attempts?: number | null
+          created_at?: string
+          id?: string
+          last_attempted?: string | null
+          notes?: string | null
+          question_id?: string | null
+          solved_at?: string | null
+          status?: string
+          time_taken_minutes?: number | null
+          user_id: string
+        }
+        Update: {
+          attempts?: number | null
+          created_at?: string
+          id?: string
+          last_attempted?: string | null
+          notes?: string | null
+          question_id?: string | null
+          solved_at?: string | null
+          status?: string
+          time_taken_minutes?: number | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "user_question_progress_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "dsa_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       user_roles: {
         Row: {
           created_at: string | null
@@ -197,7 +339,11 @@ export type Database = {
           cn_topics_completed: number | null
           created_at: string
           dbms_topics_completed: number | null
+          dsa_easy_solved: number | null
+          dsa_hard_solved: number | null
+          dsa_medium_solved: number | null
           dsa_questions_solved: number | null
+          dsa_topics_practiced: number | null
           id: string
           os_topics_completed: number | null
           streak_date: string
@@ -208,7 +354,11 @@ export type Database = {
           cn_topics_completed?: number | null
           created_at?: string
           dbms_topics_completed?: number | null
+          dsa_easy_solved?: number | null
+          dsa_hard_solved?: number | null
+          dsa_medium_solved?: number | null
           dsa_questions_solved?: number | null
+          dsa_topics_practiced?: number | null
           id?: string
           os_topics_completed?: number | null
           streak_date?: string
@@ -219,7 +369,11 @@ export type Database = {
           cn_topics_completed?: number | null
           created_at?: string
           dbms_topics_completed?: number | null
+          dsa_easy_solved?: number | null
+          dsa_hard_solved?: number | null
+          dsa_medium_solved?: number | null
           dsa_questions_solved?: number | null
+          dsa_topics_practiced?: number | null
           id?: string
           os_topics_completed?: number | null
           streak_date?: string

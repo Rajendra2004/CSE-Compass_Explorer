@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -75,7 +74,6 @@ const UserDashboard = () => {
         <p className="text-gray-600">Keep up the great work on your learning journey.</p>
       </div>
 
-      {/* Stats Cards */}
       <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
@@ -132,7 +130,6 @@ const UserDashboard = () => {
         </Card>
       </div>
 
-      {/* Today's Progress */}
       <Card>
         <CardHeader>
           <CardTitle>Today's Progress</CardTitle>
@@ -159,7 +156,6 @@ const UserDashboard = () => {
         </CardContent>
       </Card>
 
-      {/* Course Progress */}
       {courseProgress.length > 0 && (
         <Card>
           <CardHeader>
@@ -203,7 +199,6 @@ const UserDashboard = () => {
         </Card>
       )}
 
-      {/* Quick Actions */}
       <Card>
         <CardHeader>
           <CardTitle>Quick Actions</CardTitle>
@@ -219,7 +214,7 @@ const UserDashboard = () => {
               <div className="text-sm text-gray-500">Explore new learning paths</div>
             </Link>
             <Link
-              to="/dsa"
+              to="/dsa/topics"
               className="p-4 border-2 border-dashed border-gray-300 rounded-lg text-center hover:border-blue-500 hover:bg-blue-50 transition-colors"
             >
               <Trophy className="h-8 w-8 mx-auto mb-2 text-gray-400" />

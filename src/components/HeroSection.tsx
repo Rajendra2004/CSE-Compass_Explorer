@@ -26,7 +26,7 @@ const HeroSection = () => {
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </Link>
-          <Link to="/dsa">
+          <Link to="/dsa/topics">
             <Button variant="outline" size="lg" className="text-lg px-8 py-4">
               Practice DSA
             </Button>
