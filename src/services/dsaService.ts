@@ -52,7 +52,10 @@ export const dsaService = {
       .order('order_index');
     
     if (error) throw error;
-    return data || [];
+    return (data || []).map(topic => ({
+      ...topic,
+      difficulty: topic.difficulty as 'Easy' | 'Medium' | 'Hard'
+    }));
   },
 
   // Get questions for a specific topic
@@ -64,7 +67,10 @@ export const dsaService = {
       .order('difficulty', { ascending: true });
     
     if (error) throw error;
-    return data || [];
+    return (data || []).map(question => ({
+      ...question,
+      difficulty: question.difficulty as 'Easy' | 'Medium' | 'Hard'
+    }));
   },
 
   // Get user's question progress
@@ -80,7 +86,12 @@ export const dsaService = {
       .maybeSingle();
     
     if (error) throw error;
-    return data;
+    if (!data) return null;
+    
+    return {
+      ...data,
+      status: data.status as 'not_started' | 'attempted' | 'solved' | 'mastered'
+    };
   },
 
   // Update user's question progress
