@@ -27,6 +27,23 @@ const Auth = () => {
     }
   }, [user, navigate]);
 
+  // Handle email confirmation on page load
+  useEffect(() => {
+    // Check if this is an email confirmation redirect
+    const hashParams = new URLSearchParams(window.location.hash.substring(1));
+    const accessToken = hashParams.get('access_token');
+    const type = hashParams.get('type');
+    
+    if (type === 'signup' && accessToken) {
+      toast({
+        title: "Email confirmed!",
+        description: "Your email has been confirmed. You can now sign in.",
+      });
+      // Clear the hash from URL
+      window.history.replaceState(null, '', window.location.pathname);
+    }
+  }, [toast]);
+
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setIsLoading(true);
@@ -39,11 +56,26 @@ const Auth = () => {
         });
 
         if (error) {
-          toast({
-            title: "Login failed",
-            description: error.message,
-            variant: "destructive",
-          });
+          // Handle specific error cases
+          if (error.message.includes('Email not confirmed')) {
+            toast({
+              title: "Email not confirmed",
+              description: "Please check your email and click the confirmation link before signing in.",
+              variant: "destructive",
+            });
+          } else if (error.message.includes('Invalid login credentials')) {
+            toast({
+              title: "Login failed",
+              description: "Invalid email or password. Please check your credentials and try again.",
+              variant: "destructive",
+            });
+          } else {
+            toast({
+              title: "Login failed",
+              description: error.message,
+              variant: "destructive",
+            });
+          }
         } else {
           toast({
             title: "Welcome back!",
@@ -52,6 +84,9 @@ const Auth = () => {
           // Navigation will happen automatically via useEffect when user state updates
         }
       } else {
+        // Get the current application URL for email redirect
+        const redirectUrl = `${window.location.origin}/auth`;
+        
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
@@ -59,24 +94,44 @@ const Auth = () => {
             data: {
               full_name: fullName,
             },
+            emailRedirectTo: redirectUrl,
           },
         });
 
         if (error) {
-          toast({
-            title: "Signup failed",
-            description: error.message,
-            variant: "destructive",
-          });
+          // Handle specific signup errors
+          if (error.message.includes('User already registered')) {
+            toast({
+              title: "Account exists",
+              description: "An account with this email already exists. Please sign in instead.",
+              variant: "destructive",
+            });
+            setIsLogin(true); // Switch to login mode
+          } else {
+            toast({
+              title: "Signup failed",
+              description: error.message,
+              variant: "destructive",
+            });
+          }
         } else {
-          toast({
-            title: "Account created!",
-            description: "You have successfully created your account. Please check your email to confirm your account.",
-          });
-          // For signup, we might need email confirmation, so don't auto-navigate
+          if (data.user && !data.session) {
+            // Email confirmation required
+            toast({
+              title: "Check your email!",
+              description: "We've sent you a confirmation link. Please check your email and click the link to activate your account.",
+            });
+          } else {
+            // Immediate sign in (if email confirmation is disabled)
+            toast({
+              title: "Account created!",
+              description: "Your account has been created and you're now signed in.",
+            });
+          }
         }
       }
     } catch (error) {
+      console.error('Auth error:', error);
       toast({
         title: "Error",
         description: "An unexpected error occurred. Please try again.",
