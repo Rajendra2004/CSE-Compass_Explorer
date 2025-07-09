@@ -25,7 +25,8 @@ const CertificationsTab = ({ course }: CertificationsTabProps) => {
               </div>
             </CardHeader>
             <CardContent>
-              <Badge variant="secondary">{cert.level}</Badge>
+              <Badge variant="secondary">{cert.difficulty}</Badge>
+              <p className="text-sm text-gray-600 mt-2">{cert.duration}</p>
             </CardContent>
           </Card>
         ))}
