@@ -1,7 +1,7 @@
 
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Target, TrendingUp, BookOpen } from "lucide-react";
+import { ArrowLeft, Target, BookOpen } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import DSATopicCard from "@/components/dsa/DSATopicCard";
 import { dsaService, DSATopic } from "@/services/dsaService";
@@ -136,25 +136,6 @@ const DSATopics = () => {
             ))}
           </div>
         </div>
-
-        {/* Not authenticated message */}
-        {!user && (
-          <Card className="mt-8">
-            <CardContent className="text-center py-8">
-              <TrendingUp className="h-12 w-12 text-blue-600 mx-auto mb-4" />
-              <h3 className="text-xl font-semibold mb-2">Track Your Progress</h3>
-              <p className="text-gray-600 mb-4">
-                Sign in to track your solving progress, maintain streaks, and get personalized recommendations.
-              </p>
-              <Link 
-                to="/auth" 
-                className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
-              >
-                Sign In to Start Tracking
-              </Link>
-            </CardContent>
-          </Card>
-        )}
       </div>
     </div>
   );
