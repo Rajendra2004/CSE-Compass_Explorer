@@ -1,2275 +1,1905 @@
 
-export interface CoursePhase {
-  phase: string;
-  duration: string;
-  topics: string[];
-}
-
-export interface Resource {
-  name: string;
-  url: string;
-  type: string;
-  platform?: string;
-  price?: string;
-}
-
-export interface Certification {
-  name: string;
-  provider: string;
-  level: string;
-}
-
 export interface CourseData {
   title: string;
   description: string;
   duration: string;
   level: string;
   rating: number;
-  students: string;
+  students: number;
   color: string;
-  roadmap: CoursePhase[];
-  freeResources: Resource[];
-  paidResources: Resource[];
-  certifications: Certification[];
   advancedSkills: string[];
-  careerPaths: string[];
+  roadmap: {
+    phase: string;
+    duration: string;
+    topics: string[];
+  }[];
+  resources: {
+    type: string;
+    items: { name: string; url: string; }[];
+  }[];
+  certifications: {
+    name: string;
+    provider: string;
+    difficulty: string;
+    duration: string;
+  }[];
+  careerPaths: {
+    title: string;
+    salary: string;
+    description: string;
+    skills: string[];
+  }[];
 }
 
 export const coursesData: Record<string, CourseData> = {
-  "web-development": {
-    title: "Web Development",
-    description: "Master full-stack web development with modern frameworks and technologies",
-    duration: "6-8 months",
-    level: "Beginner to Advanced",
+  "artificial-intelligence": {
+    title: "Artificial Intelligence",
+    description: "Master AI concepts, machine learning algorithms, and build intelligent systems that can learn and make decisions.",
+    duration: "18-24 months",
+    level: "Advanced",
     rating: 4.8,
-    students: "50K+",
-    color: "from-blue-500 to-cyan-500",
+    students: 15420,
+    color: "from-purple-500 to-pink-600",
+    advancedSkills: ["Machine Learning", "Deep Learning", "Neural Networks", "Computer Vision", "NLP", "Reinforcement Learning", "TensorFlow", "PyTorch"],
     roadmap: [
       {
         phase: "Foundation",
-        duration: "2-3 weeks",
+        duration: "3-4 months",
         topics: [
-          "HTML5 Fundamentals",
-          "CSS3 & Responsive Design", 
-          "JavaScript Basics",
-          "DOM Manipulation",
-          "Git & Version Control"
-        ]
-      },
-      {
-        phase: "Frontend Development",
-        duration: "6-8 weeks",
-        topics: [
-          "Advanced JavaScript (ES6+)",
-          "React.js Fundamentals",
-          "State Management (Redux/Context)",
-          "Component Libraries",
-          "Frontend Testing"
-        ]
-      },
-      {
-        phase: "Backend Development", 
-        duration: "6-8 weeks",
-        topics: [
-          "Node.js & Express.js",
-          "Database Design (SQL/NoSQL)",
-          "RESTful APIs",
-          "Authentication & Authorization",
-          "Server Deployment"
-        ]
-      },
-      {
-        phase: "Full-Stack Integration",
-        duration: "4-6 weeks",
-        topics: [
-          "MERN/MEAN Stack",
-          "Real-time Applications",
-          "Performance Optimization",
-          "Security Best Practices",
-          "Production Deployment"
-        ]
-      }
-    ],
-    freeResources: [
-      { name: "freeCodeCamp Web Development", url: "#", type: "Course" },
-      { name: "MDN Web Docs", url: "#", type: "Documentation" },
-      { name: "JavaScript.info", url: "#", type: "Tutorial" },
-      { name: "React Official Tutorial", url: "#", type: "Tutorial" },
-      { name: "Node.js Documentation", url: "#", type: "Documentation" }
-    ],
-    paidResources: [
-      { name: "The Complete Web Developer Course", url: "#", type: "Course", platform: "Udemy", price: "$89" },
-      { name: "Frontend Masters Subscription", url: "#", type: "Subscription", platform: "Frontend Masters", price: "$39/month" },
-      { name: "Pluralsight Web Development Path", url: "#", type: "Course", platform: "Pluralsight", price: "$29/month" },
-      { name: "The Odin Project Premium", url: "#", type: "Subscription", platform: "The Odin Project", price: "$15/month" }
-    ],
-    certifications: [
-      { name: "AWS Certified Developer", provider: "Amazon", level: "Professional" },
-      { name: "Google Cloud Professional", provider: "Google", level: "Professional" },
-      { name: "Meta Frontend Developer", provider: "Meta", level: "Professional" },
-      { name: "MongoDB Developer Certification", provider: "MongoDB", level: "Associate" }
-    ],
-    advancedSkills: [
-      "Microservices Architecture",
-      "GraphQL",
-      "Progressive Web Apps (PWA)",
-      "Serverless Computing",
-      "Container Orchestration",
-      "CI/CD Pipelines",
-      "Performance Monitoring",
-      "WebAssembly"
-    ],
-    careerPaths: [
-      "Frontend Developer",
-      "Backend Developer", 
-      "Full-Stack Developer",
-      "Software Engineer",
-      "DevOps Engineer",
-      "Technical Lead",
-      "Solution Architect"
-    ]
-  },
-  "data-science": {
-    title: "Data Science & Analytics",
-    description: "Extract insights from data using statistical methods and machine learning",
-    duration: "8-10 months",
-    level: "Intermediate",
-    rating: 4.7,
-    students: "42K+",
-    color: "from-purple-500 to-pink-500",
-    roadmap: [
-      {
-        phase: "Mathematics & Statistics",
-        duration: "4-6 weeks",
-        topics: [
-          "Linear Algebra Fundamentals",
-          "Statistics & Probability",
-          "Calculus for Data Science",
-          "Descriptive Statistics",
-          "Hypothesis Testing"
-        ]
-      },
-      {
-        phase: "Programming & Tools",
-        duration: "6-8 weeks",
-        topics: [
-          "Python Programming",
-          "NumPy & Pandas",
-          "Data Manipulation",
-          "Jupyter Notebooks",
-          "Git for Data Science"
-        ]
-      },
-      {
-        phase: "Data Analysis & Visualization",
-        duration: "8-10 weeks",
-        topics: [
-          "Exploratory Data Analysis",
-          "Matplotlib & Seaborn",
-          "Plotly & Interactive Viz",
-          "Statistical Analysis",
-          "Data Cleaning Techniques"
+          "Mathematics for AI (Linear Algebra, Calculus, Statistics)",
+          "Python Programming for AI",
+          "Data Structures and Algorithms",
+          "Probability and Statistics",
+          "Introduction to AI and Machine Learning",
+          "Data Preprocessing and Feature Engineering",
+          "Supervised Learning Algorithms",
+          "Unsupervised Learning Algorithms"
         ]
       },
       {
         phase: "Machine Learning",
-        duration: "10-12 weeks",
+        duration: "4-5 months",
         topics: [
-          "Supervised Learning",
-          "Unsupervised Learning",
-          "Model Evaluation",
-          "Feature Engineering",
-          "Advanced ML Algorithms"
-        ]
-      }
-    ],
-    freeResources: [
-      { name: "Kaggle Learn", url: "#", type: "Course" },
-      { name: "Python Data Science Handbook", url: "#", type: "Book" },
-      { name: "Coursera Data Science", url: "#", type: "Course" },
-      { name: "StatQuest YouTube", url: "#", type: "Video" }
-    ],
-    paidResources: [
-      { name: "DataCamp Subscription", url: "#", type: "Subscription", platform: "DataCamp", price: "$35/month" },
-      { name: "Udacity Data Science Nanodegree", url: "#", type: "Course", platform: "Udacity", price: "$399/month" }
-    ],
-    certifications: [
-      { name: "IBM Data Science Professional", provider: "IBM", level: "Professional" },
-      { name: "Google Data Analytics", provider: "Google", level: "Professional" },
-      { name: "Microsoft Azure Data Scientist", provider: "Microsoft", level: "Associate" }
-    ],
-    advancedSkills: [
-      "Deep Learning",
-      "Natural Language Processing",
-      "Computer Vision",
-      "Big Data Technologies",
-      "MLOps",
-      "A/B Testing",
-      "Time Series Analysis",
-      "Recommender Systems"
-    ],
-    careerPaths: [
-      "Data Scientist",
-      "Data Analyst",
-      "Machine Learning Engineer",
-      "Business Intelligence Analyst",
-      "Research Scientist",
-      "Data Engineer",
-      "Analytics Consultant"
-    ]
-  },
-  "machine-learning": {
-    title: "Machine Learning & AI",
-    description: "Build intelligent systems using artificial intelligence and ML algorithms",
-    duration: "10-12 months",
-    level: "Advanced",
-    rating: 4.9,
-    students: "35K+",
-    color: "from-green-500 to-emerald-500",
-    roadmap: [
-      {
-        phase: "ML Fundamentals",
-        duration: "6-8 weeks",
-        topics: [
-          "Introduction to AI/ML",
-          "Types of Machine Learning",
-          "Python for ML",
-          "Mathematical Prerequisites",
-          "Data Preprocessing"
-        ]
-      },
-      {
-        phase: "Core Algorithms",
-        duration: "8-10 weeks",
-        topics: [
-          "Linear & Logistic Regression",
-          "Decision Trees & Random Forest",
+          "Linear and Logistic Regression",
+          "Decision Trees and Random Forests",
           "Support Vector Machines",
-          "Clustering Algorithms",
-          "Neural Networks Basics"
+          "K-Means and Hierarchical Clustering",
+          "Naive Bayes and Ensemble Methods",
+          "Cross-validation and Model Selection",
+          "Regularization Techniques",
+          "Dimensionality Reduction (PCA, t-SNE)"
         ]
       },
       {
         phase: "Deep Learning",
-        duration: "10-12 weeks",
+        duration: "5-6 months",
         topics: [
-          "Deep Neural Networks",
-          "Convolutional Neural Networks",
-          "Recurrent Neural Networks",
-          "Transfer Learning",
-          "Generative Models"
+          "Neural Networks Fundamentals",
+          "Backpropagation and Gradient Descent",
+          "Convolutional Neural Networks (CNNs)",
+          "Recurrent Neural Networks (RNNs)",
+          "Long Short-Term Memory (LSTM)",
+          "Generative Adversarial Networks (GANs)",
+          "Transfer Learning and Fine-tuning",
+          "TensorFlow and PyTorch Frameworks"
         ]
       },
       {
-        phase: "Specialized AI",
-        duration: "8-10 weeks",
+        phase: "Specialization",
+        duration: "6-9 months",
         topics: [
+          "Computer Vision and Image Processing",
           "Natural Language Processing",
-          "Computer Vision",
           "Reinforcement Learning",
-          "MLOps & Deployment",
-          "AI Ethics & Bias"
+          "AI Ethics and Bias",
+          "MLOps and Model Deployment",
+          "Edge AI and Mobile Deployment",
+          "AI Research and Paper Implementation",
+          "Capstone AI Project"
         ]
       }
     ],
-    freeResources: [
-      { name: "Andrew Ng's ML Course", url: "#", type: "Course" },
-      { name: "Fast.ai", url: "#", type: "Course" },
-      { name: "Papers With Code", url: "#", type: "Research" },
-      { name: "TensorFlow Tutorials", url: "#", type: "Tutorial" }
-    ],
-    paidResources: [
-      { name: "DeepLearning.ai Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
-      { name: "Udacity AI Nanodegree", url: "#", type: "Course", platform: "Udacity", price: "$399/month" }
+    resources: [
+      {
+        type: "Books",
+        items: [
+          { name: "Pattern Recognition and Machine Learning", url: "#" },
+          { name: "Deep Learning by Ian Goodfellow", url: "#" }
+        ]
+      }
     ],
     certifications: [
-      { name: "TensorFlow Developer Certificate", provider: "Google", level: "Professional" },
-      { name: "AWS Machine Learning Specialty", provider: "Amazon", level: "Specialty" },
-      { name: "Azure AI Engineer", provider: "Microsoft", level: "Associate" }
-    ],
-    advancedSkills: [
-      "Transformer Models",
-      "Large Language Models",
-      "Computer Vision",
-      "Edge AI",
-      "Federated Learning",
-      "AutoML",
-      "AI Model Optimization",
-      "Quantum Machine Learning"
+      { name: "TensorFlow Developer Certificate", provider: "Google", difficulty: "Intermediate", duration: "3 months" },
+      { name: "AWS Machine Learning Specialty", provider: "Amazon", difficulty: "Advanced", duration: "4 months" }
     ],
     careerPaths: [
-      "Machine Learning Engineer",
-      "AI Research Scientist",
-      "Deep Learning Engineer",
-      "Computer Vision Engineer",
-      "NLP Engineer",
-      "AI Product Manager",
-      "ML Infrastructure Engineer"
+      { title: "AI Engineer", salary: "$120,000 - $180,000", description: "Design and implement AI systems", skills: ["Python", "TensorFlow", "PyTorch"] },
+      { title: "Machine Learning Engineer", salary: "$130,000 - $200,000", description: "Build and deploy ML models", skills: ["MLOps", "Docker", "Kubernetes"] }
     ]
   },
-  "cybersecurity": {
-    title: "Cybersecurity",
-    description: "Protect systems and networks from digital threats and vulnerabilities",
-    duration: "6-9 months",
-    level: "Intermediate",
-    rating: 4.6,
-    students: "28K+",
-    color: "from-red-500 to-orange-500",
+  "machine-learning": {
+    title: "Machine Learning Engineering",
+    description: "Learn to build, deploy, and maintain machine learning systems at scale with MLOps practices.",
+    duration: "15-18 months",
+    level: "Advanced",
+    rating: 4.7,
+    students: 12840,
+    color: "from-blue-500 to-cyan-600",
+    advancedSkills: ["MLOps", "Model Deployment", "Feature Engineering", "AutoML", "Model Monitoring", "A/B Testing", "Kubernetes", "Docker"],
     roadmap: [
       {
-        phase: "Security Fundamentals",
-        duration: "3-4 weeks",
+        phase: "ML Fundamentals",
+        duration: "3-4 months",
         topics: [
-          "Information Security Basics",
-          "CIA Triad",
-          "Risk Management",
-          "Security Policies",
-          "Compliance Frameworks"
+          "Python for Machine Learning",
+          "Statistics and Probability",
+          "Data Analysis with Pandas",
+          "Scikit-learn Fundamentals",
+          "Supervised Learning Algorithms",
+          "Unsupervised Learning Techniques",
+          "Model Evaluation Metrics",
+          "Cross-validation Strategies"
         ]
       },
       {
-        phase: "Network Security",
-        duration: "6-8 weeks",
+        phase: "Advanced ML",
+        duration: "4-5 months",
         topics: [
-          "Network Protocols",
-          "Firewall Configuration",
-          "Intrusion Detection",
-          "VPN Technologies",
-          "Wireless Security"
+          "Ensemble Methods",
+          "Feature Selection and Engineering",
+          "Hyperparameter Tuning",
+          "Time Series Forecasting",
+          "Anomaly Detection",
+          "Recommendation Systems",
+          "Deep Learning Integration",
+          "AutoML Platforms"
         ]
       },
       {
-        phase: "Ethical Hacking",
-        duration: "8-10 weeks",
+        phase: "MLOps & Deployment",
+        duration: "4-5 months",
         topics: [
-          "Penetration Testing",
-          "Vulnerability Assessment",
-          "Social Engineering",
-          "Web Application Security",
-          "Mobile Security"
+          "Model Versioning with Git",
+          "Docker for ML Applications",
+          "Kubernetes for ML Workloads",
+          "CI/CD for Machine Learning",
+          "Model Monitoring and Logging",
+          "A/B Testing for ML Models",
+          "Feature Stores",
+          "ML Pipeline Orchestration"
         ]
       },
       {
-        phase: "Advanced Security",
-        duration: "6-8 weeks",
+        phase: "Production ML",
+        duration: "4-4 months",
         topics: [
-          "Incident Response",
-          "Digital Forensics",
-          "Malware Analysis",
-          "Security Architecture",
-          "Cloud Security"
+          "Scalable ML Architecture",
+          "Real-time Model Serving",
+          "Batch Processing Systems",
+          "Data Drift Detection",
+          "Model Governance",
+          "Performance Optimization",
+          "Security in ML Systems",
+          "End-to-end ML Project"
         ]
       }
     ],
-    freeResources: [
-      { name: "Cybrary", url: "#", type: "Platform" },
-      { name: "OWASP Top 10", url: "#", type: "Guide" },
-      { name: "HackerOne University", url: "#", type: "Course" },
-      { name: "SANS Reading Room", url: "#", type: "Research" }
-    ],
-    paidResources: [
-      { name: "Offensive Security Training", url: "#", type: "Course", platform: "OffSec", price: "$1499" },
-      { name: "SANS Training", url: "#", type: "Course", platform: "SANS", price: "$7000+" }
+    resources: [
+      {
+        type: "Platforms",
+        items: [
+          { name: "MLflow", url: "#" },
+          { name: "Kubeflow", url: "#" }
+        ]
+      }
     ],
     certifications: [
-      { name: "CISSP", provider: "ISC2", level: "Professional" },
-      { name: "CEH", provider: "EC-Council", level: "Associate" },
-      { name: "OSCP", provider: "Offensive Security", level: "Professional" },
-      { name: "Security+", provider: "CompTIA", level: "Associate" }
-    ],
-    advancedSkills: [
-      "Threat Hunting",
-      "Zero Trust Architecture",
-      "Cloud Security",
-      "IoT Security",
-      "AI/ML in Security",
-      "Blockchain Security",
-      "DevSecOps",
-      "Security Automation"
+      { name: "Google Cloud ML Engineer", provider: "Google", difficulty: "Professional", duration: "4 months" },
+      { name: "Azure AI Engineer", provider: "Microsoft", difficulty: "Professional", duration: "3 months" }
     ],
     careerPaths: [
-      "Security Analyst",
-      "Ethical Hacker",
-      "Security Engineer",
-      "CISO",
-      "Security Consultant",
-      "Forensics Specialist",
-      "Incident Response Specialist"
+      { title: "ML Engineer", salary: "$130,000 - $200,000", description: "Build production ML systems", skills: ["Python", "Docker", "Kubernetes"] },
+      { title: "MLOps Engineer", salary: "$140,000 - $210,000", description: "Manage ML infrastructure", skills: ["DevOps", "Cloud", "Monitoring"] }
+    ]
+  },
+  "data-science": {
+    title: "Data Science",
+    description: "Extract insights from data using statistical methods, machine learning, and visualization techniques.",
+    duration: "12-18 months",
+    level: "Intermediate",
+    rating: 4.6,
+    students: 18650,
+    color: "from-green-500 to-blue-600",
+    advancedSkills: ["Statistical Analysis", "Data Visualization", "SQL", "Python/R", "Machine Learning", "Big Data", "Business Intelligence", "Tableau"],
+    roadmap: [
+      {
+        phase: "Data Fundamentals",
+        duration: "3-4 months",
+        topics: [
+          "Statistics and Probability",
+          "Python for Data Science",
+          "SQL and Database Management",
+          "Data Collection and Cleaning",
+          "Exploratory Data Analysis",
+          "Data Visualization with Matplotlib",
+          "Pandas for Data Manipulation",
+          "NumPy for Numerical Computing"
+        ]
+      },
+      {
+        phase: "Advanced Analytics",
+        duration: "4-5 months",
+        topics: [
+          "Hypothesis Testing",
+          "Regression Analysis",
+          "Time Series Analysis",
+          "A/B Testing",
+          "Statistical Modeling",
+          "Seaborn and Plotly",
+          "Interactive Dashboards",
+          "Business Intelligence Tools"
+        ]
+      },
+      {
+        phase: "Machine Learning",
+        duration: "3-4 months",
+        topics: [
+          "Supervised Learning",
+          "Unsupervised Learning",
+          "Feature Engineering",
+          "Model Selection",
+          "Ensemble Methods",
+          "Model Evaluation",
+          "Cross-validation",
+          "Scikit-learn Mastery"
+        ]
+      },
+      {
+        phase: "Big Data & Deployment",
+        duration: "2-5 months",
+        topics: [
+          "Big Data Technologies",
+          "Apache Spark",
+          "Hadoop Ecosystem",
+          "Cloud Platforms (AWS/GCP/Azure)",
+          "Data Pipelines",
+          "Real-time Analytics",
+          "Model Deployment",
+          "Data Science Project Portfolio"
+        ]
+      }
+    ],
+    resources: [
+      {
+        type: "Tools",
+        items: [
+          { name: "Jupyter Notebook", url: "#" },
+          { name: "Tableau", url: "#" }
+        ]
+      }
+    ],
+    certifications: [
+      { name: "Google Data Analytics", provider: "Google", difficulty: "Beginner", duration: "6 months" },
+      { name: "IBM Data Science", provider: "IBM", difficulty: "Intermediate", duration: "10 months" }
+    ],
+    careerPaths: [
+      { title: "Data Scientist", salary: "$95,000 - $165,000", description: "Analyze data to drive business decisions", skills: ["Python", "SQL", "Statistics"] },
+      { title: "Data Analyst", salary: "$65,000 - $95,000", description: "Create reports and insights", skills: ["Excel", "Tableau", "SQL"] }
+    ]
+  },
+  "web-development": {
+    title: "Full Stack Web Development",
+    description: "Build modern web applications using the latest technologies and frameworks for both frontend and backend.",
+    duration: "12-15 months",
+    level: "Intermediate",
+    rating: 4.5,
+    students: 22150,
+    color: "from-orange-500 to-red-600",
+    advancedSkills: ["React", "Node.js", "JavaScript", "TypeScript", "MongoDB", "Express.js", "REST APIs", "GraphQL"],
+    roadmap: [
+      {
+        phase: "Frontend Fundamentals",
+        duration: "3-4 months",
+        topics: [
+          "HTML5 and Semantic Markup",
+          "CSS3 and Responsive Design",
+          "JavaScript ES6+ Features",
+          "DOM Manipulation",
+          "Asynchronous JavaScript",
+          "Fetch API and AJAX",
+          "CSS Frameworks (Bootstrap/Tailwind)",
+          "Version Control with Git"
+        ]
+      },
+      {
+        phase: "Modern Frontend",
+        duration: "4-5 months",
+        topics: [
+          "React.js Fundamentals",
+          "Component Architecture",
+          "State Management (Redux/Context)",
+          "React Hooks",
+          "React Router",
+          "TypeScript with React",
+          "Testing with Jest and RTL",
+          "Build Tools (Webpack/Vite)"
+        ]
+      },
+      {
+        phase: "Backend Development",
+        duration: "3-4 months",
+        topics: [
+          "Node.js and NPM",
+          "Express.js Framework",
+          "RESTful API Design",
+          "Database Design (SQL/NoSQL)",
+          "MongoDB and Mongoose",
+          "Authentication and Authorization",
+          "Server-side Validation",
+          "Error Handling and Logging"
+        ]
+      },
+      {
+        phase: "Full Stack Integration",
+        duration: "2-2 months",
+        topics: [
+          "Frontend-Backend Integration",
+          "State Management at Scale",
+          "GraphQL Implementation",
+          "Real-time Features (WebSockets)",
+          "Deployment and DevOps",
+          "Performance Optimization",
+          "Security Best Practices",
+          "Full Stack Project Portfolio"
+        ]
+      }
+    ],
+    resources: [
+      {
+        type: "Frameworks",
+        items: [
+          { name: "React Documentation", url: "#" },
+          { name: "Node.js Guides", url: "#" }
+        ]
+      }
+    ],
+    certifications: [
+      { name: "Meta Front-End Developer", provider: "Meta", difficulty: "Intermediate", duration: "7 months" },
+      { name: "AWS Certified Developer", provider: "Amazon", difficulty: "Professional", duration: "3 months" }
+    ],
+    careerPaths: [
+      { title: "Full Stack Developer", salary: "$75,000 - $130,000", description: "Build complete web applications", skills: ["React", "Node.js", "MongoDB"] },
+      { title: "Frontend Developer", salary: "$65,000 - $110,000", description: "Create user interfaces", skills: ["React", "JavaScript", "CSS"] }
     ]
   },
   "mobile-development": {
     title: "Mobile App Development",
-    description: "Create native and cross-platform mobile applications",
-    duration: "5-7 months",
-    level: "Beginner to Advanced",
-    rating: 4.5,
-    students: "38K+",
-    color: "from-indigo-500 to-purple-500",
+    description: "Create native and cross-platform mobile applications for iOS and Android platforms.",
+    duration: "10-14 months",
+    level: "Intermediate",
+    rating: 4.4,
+    students: 16780,
+    color: "from-indigo-500 to-purple-600",
+    advancedSkills: ["React Native", "Flutter", "Swift", "Kotlin", "Firebase", "Mobile UI/UX", "App Store Optimization", "Push Notifications"],
     roadmap: [
       {
         phase: "Mobile Fundamentals",
-        duration: "2-3 weeks",
+        duration: "2-3 months",
         topics: [
           "Mobile Development Overview",
-          "Platform Differences (iOS vs Android)",
+          "Native vs Cross-platform",
           "Mobile UI/UX Principles",
+          "Platform Guidelines (iOS/Android)",
+          "Mobile App Architecture",
           "Development Environment Setup",
-          "Version Control for Mobile"
+          "Version Control for Mobile",
+          "App Lifecycle Management"
         ]
       },
       {
         phase: "Cross-Platform Development",
-        duration: "8-10 weeks",
+        duration: "4-5 months",
         topics: [
           "React Native Fundamentals",
-          "Flutter Development",
-          "State Management",
-          "Navigation Patterns",
-          "Native Module Integration"
+          "Navigation in Mobile Apps",
+          "State Management (Redux/Context)",
+          "Native Module Integration",
+          "Platform-specific Code",
+          "Flutter Framework",
+          "Dart Programming Language",
+          "Widget Architecture"
         ]
       },
       {
-        phase: "Native Development",
-        duration: "8-10 weeks",
+        phase: "Advanced Features",
+        duration: "3-4 months",
         topics: [
-          "Swift/iOS Development",
-          "Kotlin/Android Development",
-          "Platform-Specific APIs",
-          "Performance Optimization",
-          "Native UI Components"
-        ]
-      },
-      {
-        phase: "Advanced Topics",
-        duration: "4-6 weeks",
-        topics: [
-          "App Store Deployment",
-          "Mobile Backend Integration",
           "Push Notifications",
-          "Mobile Security",
-          "Analytics & Monitoring"
+          "Local Storage Solutions",
+          "Camera and Media Integration",
+          "GPS and Location Services",
+          "Biometric Authentication",
+          "Payment Integration",
+          "Social Media Integration",
+          "Offline Functionality"
+        ]
+      },
+      {
+        phase: "Deployment & Optimization",
+        duration: "1-2 months",
+        topics: [
+          "App Store Guidelines",
+          "iOS App Store Submission",
+          "Google Play Store Submission",
+          "App Performance Optimization",
+          "Memory Management",
+          "Battery Optimization",
+          "App Analytics",
+          "Continuous Integration/Deployment"
         ]
       }
     ],
-    freeResources: [
-      { name: "React Native Documentation", url: "#", type: "Documentation" },
-      { name: "Flutter.dev", url: "#", type: "Documentation" },
-      { name: "Android Developer Guides", url: "#", type: "Guide" },
-      { name: "iOS Developer Documentation", url: "#", type: "Documentation" }
-    ],
-    paidResources: [
-      { name: "The Complete React Native Course", url: "#", type: "Course", platform: "Udemy", price: "$94" },
-      { name: "Flutter & Dart Course", url: "#", type: "Course", platform: "Udemy", price: "$84" }
+    resources: [
+      {
+        type: "Platforms",
+        items: [
+          { name: "React Native", url: "#" },
+          { name: "Flutter", url: "#" }
+        ]
+      }
     ],
     certifications: [
-      { name: "Google Associate Android Developer", provider: "Google", level: "Associate" },
-      { name: "iOS App Development with Swift", provider: "Apple", level: "Professional" },
-      { name: "Flutter Certified Developer", provider: "Google", level: "Professional" }
-    ],
-    advancedSkills: [
-      "AR/VR Development",
-      "Mobile AI/ML",
-      "Progressive Web Apps",
-      "Mobile DevOps",
-      "Wearable Development",
-      "5G Applications",
-      "Mobile Game Development",
-      "Cross-Platform Architecture"
+      { name: "Google Flutter Certified", provider: "Google", difficulty: "Intermediate", duration: "4 months" },
+      { name: "React Native Certification", provider: "Meta", difficulty: "Intermediate", duration: "3 months" }
     ],
     careerPaths: [
-      "Mobile App Developer",
-      "iOS Developer",
-      "Android Developer",
-      "React Native Developer",
-      "Flutter Developer",
-      "Mobile UI/UX Designer",
-      "Mobile Product Manager"
+      { title: "Mobile Developer", salary: "$70,000 - $125,000", description: "Build mobile applications", skills: ["React Native", "Flutter", "Mobile UI"] },
+      { title: "iOS Developer", salary: "$80,000 - $140,000", description: "Develop iOS applications", skills: ["Swift", "iOS SDK", "Xcode"] }
     ]
   },
   "cloud-computing": {
-    title: "Cloud Computing",
-    description: "Design and manage scalable cloud infrastructure and services",
-    duration: "7-9 months",
-    level: "Intermediate",
-    rating: 4.8,
-    students: "45K+",
-    color: "from-teal-500 to-cyan-500",
+    title: "Cloud Computing & DevOps",
+    description: "Master cloud platforms, containerization, and DevOps practices for scalable application deployment.",
+    duration: "14-18 months",
+    level: "Advanced",
+    rating: 4.7,
+    students: 13450,
+    color: "from-cyan-500 to-blue-600",
+    advancedSkills: ["AWS", "Docker", "Kubernetes", "Terraform", "CI/CD", "Microservices", "Monitoring", "Infrastructure as Code"],
     roadmap: [
       {
         phase: "Cloud Fundamentals",
-        duration: "3-4 weeks",
+        duration: "3-4 months",
         topics: [
           "Cloud Computing Concepts",
-          "Service Models (IaaS, PaaS, SaaS)",
-          "Deployment Models",
-          "Cloud Security Basics",
-          "Cost Management"
-        ]
-      },
-      {
-        phase: "Core Cloud Services",
-        duration: "8-10 weeks",
-        topics: [
-          "Virtual Machines & Compute",
+          "AWS Core Services",
+          "Azure Fundamentals",
+          "Google Cloud Platform",
+          "Virtual Machines and Networking",
           "Storage Solutions",
-          "Networking in Cloud",
-          "Database Services",
-          "Identity & Access Management"
+          "Identity and Access Management",
+          "Cloud Security Basics"
         ]
       },
       {
-        phase: "Advanced Cloud Architecture",
-        duration: "8-10 weeks",
+        phase: "Containerization",
+        duration: "3-4 months",
         topics: [
-          "Microservices Architecture",
-          "Serverless Computing",
-          "Container Orchestration",
-          "API Gateway & Management",
-          "Cloud Migration Strategies"
+          "Docker Fundamentals",
+          "Container Images and Registries",
+          "Docker Compose",
+          "Kubernetes Architecture",
+          "Pods, Services, and Deployments",
+          "ConfigMaps and Secrets",
+          "Ingress and Load Balancing",
+          "Kubernetes Storage"
         ]
       },
       {
-        phase: "DevOps & Automation",
-        duration: "6-8 weeks",
+        phase: "Infrastructure as Code",
+        duration: "4-5 months",
         topics: [
-          "Infrastructure as Code",
-          "CI/CD Pipelines",
-          "Monitoring & Logging",
-          "Auto-scaling",
-          "Disaster Recovery"
+          "Terraform Fundamentals",
+          "CloudFormation",
+          "Ansible for Configuration",
+          "Infrastructure Provisioning",
+          "State Management",
+          "Resource Dependencies",
+          "Multi-environment Deployments",
+          "Cost Optimization"
+        ]
+      },
+      {
+        phase: "DevOps & Monitoring",
+        duration: "4-5 months",
+        topics: [
+          "CI/CD Pipeline Design",
+          "Jenkins and GitHub Actions",
+          "Automated Testing",
+          "Deployment Strategies",
+          "Monitoring and Logging",
+          "Prometheus and Grafana",
+          "Incident Response",
+          "Site Reliability Engineering"
         ]
       }
     ],
-    freeResources: [
-      { name: "AWS Free Tier", url: "#", type: "Platform" },
-      { name: "Azure Learning Path", url: "#", type: "Course" },
-      { name: "Google Cloud Training", url: "#", type: "Course" },
-      { name: "Cloud Architecture Center", url: "#", type: "Documentation" }
-    ],
-    paidResources: [
-      { name: "AWS Certified Solutions Architect", url: "#", type: "Course", platform: "AWS", price: "$150" },
-      { name: "A Cloud Guru Subscription", url: "#", type: "Subscription", platform: "A Cloud Guru", price: "$35/month" }
+    resources: [
+      {
+        type: "Certifications",
+        items: [
+          { name: "AWS Solutions Architect", url: "#" },
+          { name: "Kubernetes Administrator", url: "#" }
+        ]
+      }
     ],
     certifications: [
-      { name: "AWS Solutions Architect", provider: "Amazon", level: "Professional" },
-      { name: "Azure Solutions Architect Expert", provider: "Microsoft", level: "Expert" },
-      { name: "Google Cloud Professional", provider: "Google", level: "Professional" },
-      { name: "Kubernetes Administrator", provider: "CNCF", level: "Professional" }
-    ],
-    advancedSkills: [
-      "Multi-Cloud Strategy",
-      "Edge Computing",
-      "Cloud Native Development",
-      "Service Mesh",
-      "GitOps",
-      "Cloud Cost Optimization",
-      "Hybrid Cloud",
-      "Cloud AI/ML Services"
+      { name: "AWS Solutions Architect", provider: "Amazon", difficulty: "Professional", duration: "4 months" },
+      { name: "Certified Kubernetes Administrator", provider: "CNCF", difficulty: "Advanced", duration: "3 months" }
     ],
     careerPaths: [
-      "Cloud Architect",
-      "DevOps Engineer",
-      "Site Reliability Engineer",
-      "Cloud Security Engineer",
-      "Platform Engineer",
-      "Cloud Consultant",
-      "Infrastructure Engineer"
+      { title: "Cloud Engineer", salary: "$90,000 - $150,000", description: "Manage cloud infrastructure", skills: ["AWS", "Docker", "Terraform"] },
+      { title: "DevOps Engineer", salary: "$95,000 - $160,000", description: "Automate deployment processes", skills: ["CI/CD", "Kubernetes", "Monitoring"] }
+    ]
+  },
+  "cybersecurity": {
+    title: "Cybersecurity",
+    description: "Protect digital assets and systems from cyber threats through security analysis and implementation.",
+    duration: "15-20 months",
+    level: "Advanced",
+    rating: 4.8,
+    students: 11250,
+    color: "from-red-500 to-orange-600",
+    advancedSkills: ["Penetration Testing", "Network Security", "Incident Response", "Malware Analysis", "Cryptography", "Risk Assessment", "Compliance", "Forensics"],
+    roadmap: [
+      {
+        phase: "Security Fundamentals",
+        duration: "4-5 months",
+        topics: [
+          "Information Security Principles",
+          "Network Security Fundamentals",
+          "Operating System Security",
+          "Cryptography Basics",
+          "Risk Assessment",
+          "Security Policies and Procedures",
+          "Compliance Frameworks",
+          "Threat Modeling"
+        ]
+      },
+      {
+        phase: "Offensive Security",
+        duration: "5-6 months",
+        topics: [
+          "Penetration Testing Methodology",
+          "Vulnerability Assessment",
+          "Web Application Security",
+          "Network Penetration Testing",
+          "Social Engineering",
+          "Exploit Development",
+          "Metasploit Framework",
+          "Wireless Security"
+        ]
+      },
+      {
+        phase: "Defensive Security",
+        duration: "3-4 months",
+        topics: [
+          "Incident Response Planning",
+          "Security Monitoring",
+          "SIEM Implementation",
+          "Malware Analysis",
+          "Digital Forensics",
+          "Threat Intelligence",
+          "Security Automation",
+          "Endpoint Detection and Response"
+        ]
+      },
+      {
+        phase: "Advanced Security",
+        duration: "3-5 months",
+        topics: [
+          "Advanced Persistent Threats",
+          "Cloud Security",
+          "IoT Security",
+          "Mobile Security",
+          "Blockchain Security",
+          "AI/ML Security",
+          "Security Architecture",
+          "Cyber Threat Hunting"
+        ]
+      }
+    ],
+    resources: [
+      {
+        type: "Tools",
+        items: [
+          { name: "Kali Linux", url: "#" },
+          { name: "Wireshark", url: "#" }
+        ]
+      }
+    ],
+    certifications: [
+      { name: "CISSP", provider: "ISC2", difficulty: "Expert", duration: "12 months" },
+      { name: "CEH", provider: "EC-Council", difficulty: "Intermediate", duration: "4 months" }
+    ],
+    careerPaths: [
+      { title: "Security Analyst", salary: "$70,000 - $110,000", description: "Monitor and analyze security threats", skills: ["SIEM", "Incident Response", "Threat Analysis"] },
+      { title: "Penetration Tester", salary: "$85,000 - $140,000", description: "Test systems for vulnerabilities", skills: ["Ethical Hacking", "Vulnerability Assessment", "Reporting"] }
     ]
   },
   "blockchain": {
     title: "Blockchain Development",
-    description: "Build decentralized applications and smart contracts",
-    duration: "6-8 months",
+    description: "Build decentralized applications and smart contracts on various blockchain platforms.",
+    duration: "12-16 months",
     level: "Advanced",
-    rating: 4.4,
-    students: "22K+",
-    color: "from-yellow-500 to-orange-500",
+    rating: 4.3,
+    students: 8750,
+    color: "from-yellow-500 to-orange-600",
+    advancedSkills: ["Solidity", "Ethereum", "Smart Contracts", "DeFi", "NFTs", "Web3.js", "Truffle", "Hardhat"],
     roadmap: [
       {
         phase: "Blockchain Fundamentals",
-        duration: "3-4 weeks",
+        duration: "3-4 months",
         topics: [
-          "Blockchain Concepts",
-          "Cryptography Basics",
+          "Blockchain Technology Overview",
+          "Cryptocurrency Basics",
+          "Distributed Ledger Technology",
           "Consensus Mechanisms",
-          "Bitcoin & Cryptocurrency",
-          "Distributed Systems"
+          "Bitcoin and Cryptocurrency",
+          "Hash Functions and Merkle Trees",
+          "Digital Signatures",
+          "Blockchain Use Cases"
         ]
       },
       {
-        phase: "Ethereum & Smart Contracts",
-        duration: "8-10 weeks",
+        phase: "Ethereum Development",
+        duration: "4-5 months",
         topics: [
-          "Ethereum Ecosystem",
+          "Ethereum Architecture",
           "Solidity Programming",
           "Smart Contract Development",
-          "Web3.js & Ethers.js",
-          "Testing & Deployment"
+          "Gas Optimization",
+          "Testing Smart Contracts",
+          "Truffle Framework",
+          "Hardhat Development",
+          "OpenZeppelin Libraries"
         ]
       },
       {
         phase: "DApp Development",
-        duration: "8-10 weeks",
+        duration: "3-4 months",
         topics: [
+          "Web3.js and Ethers.js",
           "Frontend Integration",
-          "IPFS & Decentralized Storage",
-          "Wallet Integration",
+          "MetaMask Integration",
+          "IPFS for Storage",
           "DeFi Protocols",
-          "NFT Development"
+          "NFT Development",
+          "Token Standards (ERC-20, ERC-721)",
+          "Decentralized Exchanges"
         ]
       },
       {
         phase: "Advanced Blockchain",
-        duration: "4-6 weeks",
+        duration: "2-3 months",
         topics: [
           "Layer 2 Solutions",
           "Cross-chain Development",
-          "Blockchain Security",
-          "Tokenomics",
-          "Enterprise Blockchain"
+          "Governance Tokens",
+          "Oracle Integration",
+          "Security Best Practices",
+          "Audit and Testing",
+          "Deployment Strategies",
+          "Blockchain Project Portfolio"
         ]
       }
     ],
-    freeResources: [
-      { name: "Ethereum.org", url: "#", type: "Documentation" },
-      { name: "Solidity by Example", url: "#", type: "Tutorial" },
-      { name: "Web3 University", url: "#", type: "Course" },
-      { name: "OpenZeppelin Docs", url: "#", type: "Documentation" }
-    ],
-    paidResources: [
-      { name: "ConsenSys Academy", url: "#", type: "Course", platform: "ConsenSys", price: "$995" },
-      { name: "Blockchain Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" }
+    resources: [
+      {
+        type: "Platforms",
+        items: [
+          { name: "Ethereum", url: "#" },
+          { name: "Polygon", url: "#" }
+        ]
+      }
     ],
     certifications: [
-      { name: "Certified Blockchain Developer", provider: "CBA", level: "Professional" },
-      { name: "Ethereum Developer Certification", provider: "ConsenSys", level: "Professional" },
-      { name: "Hyperledger Fabric Certified", provider: "Linux Foundation", level: "Professional" }
-    ],
-    advancedSkills: [
-      "DeFi Protocol Development",
-      "DAO Development",
-      "Layer 2 Scaling",
-      "MEV & Flash Loans",
-      "Blockchain Interoperability",
-      "Zero-Knowledge Proofs",
-      "Blockchain Analytics",
-      "Regulatory Compliance"
+      { name: "Certified Blockchain Developer", provider: "Blockchain Council", difficulty: "Advanced", duration: "3 months" },
+      { name: "Ethereum Developer", provider: "ConsenSys", difficulty: "Professional", duration: "4 months" }
     ],
     careerPaths: [
-      "Blockchain Developer",
-      "Smart Contract Developer",
-      "DeFi Developer",
-      "Blockchain Architect",
-      "Crypto Product Manager",
-      "Blockchain Consultant",
-      "Web3 Developer"
+      { title: "Blockchain Developer", salary: "$90,000 - $160,000", description: "Build blockchain applications", skills: ["Solidity", "Web3", "Smart Contracts"] },
+      { title: "DeFi Developer", salary: "$100,000 - $180,000", description: "Create DeFi protocols", skills: ["DeFi", "Yield Farming", "Liquidity Pools"] }
     ]
   },
-  "game-development": {
-    title: "Game Development",
-    description: "Create engaging games for various platforms and devices",
-    duration: "8-10 months",
-    level: "Intermediate",
+  "computer-vision": {
+    title: "Computer Vision",
+    description: "Develop systems that can interpret and understand visual information from images and videos.",
+    duration: "16-20 months",
+    level: "Advanced",
     rating: 4.6,
-    students: "31K+",
-    color: "from-pink-500 to-rose-500",
+    students: 9850,
+    color: "from-teal-500 to-green-600",
+    advancedSkills: ["OpenCV", "Deep Learning", "Image Processing", "Object Detection", "Face Recognition", "CNN", "YOLO", "TensorFlow"],
     roadmap: [
       {
-        phase: "Game Development Basics",
-        duration: "3-4 weeks",
+        phase: "Image Processing Basics",
+        duration: "4-5 months",
         topics: [
-          "Game Design Principles",
-          "Game Engines Overview",
-          "Programming for Games",
-          "Math for Game Development",
-          "Game Development Pipeline"
+          "Digital Image Fundamentals",
+          "Image Enhancement Techniques",
+          "Filtering and Convolution",
+          "Edge Detection",
+          "Morphological Operations",
+          "Color Space Transformations",
+          "Histogram Processing",
+          "OpenCV Library Basics"
         ]
       },
       {
-        phase: "Unity Development",
-        duration: "8-10 weeks",
+        phase: "Feature Detection",
+        duration: "4-5 months",
         topics: [
-          "Unity Editor & Interface",
-          "C# for Unity",
-          "GameObject & Components",
-          "Physics & Collisions",
-          "Animation Systems"
+          "Feature Detection Algorithms",
+          "Corner Detection (Harris, FAST)",
+          "Blob Detection",
+          "Scale-Invariant Features",
+          "SIFT and SURF",
+          "ORB Features",
+          "Feature Matching",
+          "Homography and Perspective"
         ]
       },
       {
-        phase: "Advanced Game Systems",
-        duration: "8-10 weeks",
+        phase: "Machine Learning for CV",
+        duration: "4-5 months",
         topics: [
-          "AI & Pathfinding",
-          "Multiplayer Networking",
-          "Performance Optimization",
-          "Audio Integration",
-          "Platform-Specific Development"
+          "Traditional ML for Vision",
+          "Support Vector Machines",
+          "Random Forests for Vision",
+          "Principal Component Analysis",
+          "Clustering for Segmentation",
+          "Object Classification",
+          "Template Matching",
+          "Optical Character Recognition"
         ]
       },
       {
-        phase: "Game Publishing",
-        duration: "4-6 weeks",
+        phase: "Deep Learning Vision",
+        duration: "4-5 months",
         topics: [
-          "Game Testing & QA",
-          "Publishing Strategies",
-          "Marketing for Games",
-          "Analytics & Monetization",
-          "Post-Launch Support"
+          "Convolutional Neural Networks",
+          "CNN Architectures (LeNet, AlexNet, VGG)",
+          "Object Detection (YOLO, R-CNN)",
+          "Image Segmentation",
+          "Face Recognition Systems",
+          "Generative Models for Vision",
+          "Transfer Learning",
+          "Real-time Computer Vision"
         ]
       }
     ],
-    freeResources: [
-      { name: "Unity Learn", url: "#", type: "Platform" },
-      { name: "Unreal Engine Documentation", url: "#", type: "Documentation" },
-      { name: "Godot Tutorials", url: "#", type: "Tutorial" },
-      { name: "Game Development Patterns", url: "#", type: "Book" }
-    ],
-    paidResources: [
-      { name: "Complete Unity Developer", url: "#", type: "Course", platform: "Udemy", price: "$94" },
-      { name: "Unreal Engine Masterclass", url: "#", type: "Course", platform: "Udemy", price: "$84" }
-    ],
-    certifications: [
-      { name: "Unity Certified Developer", provider: "Unity", level: "Professional" },
-      { name: "Unreal Engine Certification", provider: "Epic Games", level: "Professional" },
-      { name: "C# Programming Certification", provider: "Microsoft", level: "Associate" }
-    ],
-    advancedSkills: [
-      "VR/AR Game Development",
-      "Mobile Game Optimization",
-      "Procedural Generation",
-      "Shader Programming",
-      "Game Engine Development",
-      "Machine Learning in Games",
-      "Blockchain Gaming",
-      "Cross-Platform Development"
-    ],
-    careerPaths: [
-      "Game Developer",
-      "Game Designer",
-      "Technical Artist",
-      "Game Producer",
-      "QA Tester",
-      "Game Audio Engineer",
-      "Indie Game Developer"
-    ]
-  },
-  "devops": {
-    title: "DevOps Engineering",
-    description: "Streamline development and operations with automation and CI/CD",
-    duration: "6-8 months",
-    level: "Intermediate",
-    rating: 4.7,
-    students: "41K+",
-    color: "from-blue-600 to-indigo-600",
-    roadmap: [
+    resources: [
       {
-        phase: "DevOps Fundamentals",
-        duration: "3-4 weeks",
-        topics: [
-          "DevOps Culture & Principles",
-          "Linux System Administration",
-          "Networking Basics",
-          "Version Control (Git)",
-          "Agile & Scrum Methodologies"
-        ]
-      },
-      {
-        phase: "CI/CD & Automation",
-        duration: "6-8 weeks",
-        topics: [
-          "Jenkins & Build Automation",
-          "GitLab CI/CD",
-          "Docker Containerization",
-          "Configuration Management",
-          "Testing Automation"
-        ]
-      },
-      {
-        phase: "Infrastructure & Orchestration",
-        duration: "8-10 weeks",
-        topics: [
-          "Kubernetes Orchestration",
-          "Infrastructure as Code",
-          "Terraform & Ansible",
-          "Cloud Platforms",
-          "Service Mesh"
-        ]
-      },
-      {
-        phase: "Monitoring & Security",
-        duration: "4-6 weeks",
-        topics: [
-          "Monitoring & Alerting",
-          "Log Management",
-          "Security Best Practices",
-          "Performance Optimization",
-          "Incident Management"
+        type: "Libraries",
+        items: [
+          { name: "OpenCV", url: "#" },
+          { name: "TensorFlow Vision", url: "#" }
         ]
       }
     ],
-    freeResources: [
-      { name: "Docker Official Tutorial", url: "#", type: "Tutorial" },
-      { name: "Kubernetes Documentation", url: "#", type: "Documentation" },
-      { name: "Jenkins User Handbook", url: "#", type: "Guide" },
-      { name: "DevOps Roadmap", url: "#", type: "Roadmap" }
-    ],
-    paidResources: [
-      { name: "DevOps Engineer Bootcamp", url: "#", type: "Course", platform: "Udemy", price: "$89" },
-      { name: "Linux Academy DevOps", url: "#", type: "Course", platform: "A Cloud Guru", price: "$35/month" }
-    ],
     certifications: [
-      { name: "Docker Certified Associate", provider: "Docker", level: "Associate" },
-      { name: "Kubernetes Administrator", provider: "CNCF", level: "Professional" },
-      { name: "Jenkins Engineer", provider: "CloudBees", level: "Professional" },
-      { name: "Terraform Associate", provider: "HashiCorp", level: "Associate" }
-    ],
-    advancedSkills: [
-      "GitOps",
-      "Chaos Engineering",
-      "Site Reliability Engineering",
-      "Platform Engineering",
-      "Multi-Cloud Management",
-      "Security Automation",
-      "AI/ML Ops",
-      "Edge Computing"
+      { name: "Computer Vision Specialization", provider: "Coursera", difficulty: "Advanced", duration: "6 months" },
+      { name: "Deep Learning for Computer Vision", provider: "Fast.ai", difficulty: "Advanced", duration: "4 months" }
     ],
     careerPaths: [
-      "DevOps Engineer",
-      "Site Reliability Engineer",
-      "Platform Engineer",
-      "Build Engineer",
-      "Release Manager",
-      "Infrastructure Engineer",
-      "Cloud Engineer"
+      { title: "Computer Vision Engineer", salary: "$95,000 - $170,000", description: "Develop vision systems", skills: ["OpenCV", "Deep Learning", "Python"] },
+      { title: "AI Vision Researcher", salary: "$110,000 - $190,000", description: "Research new vision algorithms", skills: ["Research", "Publications", "Mathematics"] }
     ]
   },
-  "ui-ux-design": {
-    title: "UI/UX Design",
-    description: "Design user-centered interfaces and experiences",
-    duration: "4-6 months",
-    level: "Beginner to Intermediate",
+  "natural-language-processing": {
+    title: "Natural Language Processing",
+    description: "Build systems that understand, interpret, and generate human language using AI and machine learning.",
+    duration: "14-18 months",
+    level: "Advanced",
     rating: 4.5,
-    students: "33K+",
-    color: "from-violet-500 to-purple-500",
+    students: 7650,
+    color: "from-pink-500 to-rose-600",
+    advancedSkills: ["NLTK", "spaCy", "Transformers", "BERT", "GPT", "Text Mining", "Sentiment Analysis", "Chatbots"],
     roadmap: [
       {
-        phase: "Design Fundamentals",
-        duration: "2-3 weeks",
+        phase: "NLP Fundamentals",
+        duration: "3-4 months",
         topics: [
-          "Design Thinking Process",
-          "User Research Methods",
-          "Information Architecture",
-          "Design Principles",
-          "Color Theory & Typography"
+          "Introduction to NLP",
+          "Text Preprocessing",
+          "Tokenization and Normalization",
+          "Stop Words and Stemming",
+          "Part-of-Speech Tagging",
+          "Named Entity Recognition",
+          "Regular Expressions",
+          "NLTK and spaCy Libraries"
         ]
       },
       {
-        phase: "UX Design",
-        duration: "6-8 weeks",
+        phase: "Text Analysis",
+        duration: "4-5 months",
         topics: [
-          "User Personas & Journey Maps",
-          "Wireframing & Prototyping",
-          "Usability Testing",
-          "Interaction Design",
-          "Accessibility Standards"
+          "Bag of Words Model",
+          "TF-IDF Vectorization",
+          "Word Embeddings (Word2Vec)",
+          "GloVe Embeddings",
+          "Sentiment Analysis",
+          "Text Classification",
+          "Topic Modeling (LDA)",
+          "Document Similarity"
         ]
       },
       {
-        phase: "UI Design",
-        duration: "6-8 weeks",
+        phase: "Deep Learning for NLP",
+        duration: "4-5 months",
         topics: [
-          "Visual Design Principles",
-          "Design Systems",
-          "Responsive Design",
-          "Mobile-First Design",
-          "Micro-interactions"
+          "Recurrent Neural Networks",
+          "LSTM and GRU",
+          "Sequence-to-Sequence Models",
+          "Attention Mechanisms",
+          "Transformer Architecture",
+          "BERT and GPT Models",
+          "Transfer Learning in NLP",
+          "Fine-tuning Pre-trained Models"
         ]
       },
       {
-        phase: "Tools & Portfolio",
-        duration: "3-4 weeks",
+        phase: "Advanced NLP Applications",
+        duration: "3-4 months",
         topics: [
-          "Figma Mastery",
-          "Adobe Creative Suite",
-          "Sketch & InVision",
-          "Portfolio Development",
-          "Client Presentation Skills"
+          "Question Answering Systems",
+          "Chatbot Development",
+          "Machine Translation",
+          "Text Summarization",
+          "Speech Recognition",
+          "Language Generation",
+          "Conversational AI",
+          "NLP Project Portfolio"
         ]
       }
     ],
-    freeResources: [
-      { name: "Figma Academy", url: "#", type: "Course" },
-      { name: "Google UX Design Course", url: "#", type: "Course" },
-      { name: "Adobe XD Tutorials", url: "#", type: "Tutorial" },
-      { name: "UX Mastery Blog", url: "#", type: "Blog" }
-    ],
-    paidResources: [
-      { name: "UX/UI Design Bootcamp", url: "#", type: "Course", platform: "Udemy", price: "$94" },
-      { name: "Interaction Design Foundation", url: "#", type: "Subscription", platform: "IxDF", price: "$16/month" }
-    ],
-    certifications: [
-      { name: "Google UX Design Certificate", provider: "Google", level: "Professional" },
-      { name: "Adobe Certified Expert", provider: "Adobe", level: "Expert" },
-      { name: "Figma Certification", provider: "Figma", level: "Professional" },
-      { name: "Nielsen Norman UX Certificate", provider: "NN/g", level: "Professional" }
-    ],
-    advancedSkills: [
-      "VR/AR Interface Design",
-      "Voice User Interface",
-      "Design Systems Leadership",
-      "Data-Driven Design",
-      "Service Design",
-      "Design Operations",
-      "Inclusive Design",
-      "Design Strategy"
-    ],
-    careerPaths: [
-      "UX Designer",
-      "UI Designer",
-      "Product Designer",
-      "Design System Designer",
-      "UX Researcher",
-      "Design Manager",
-      "Creative Director"
-    ]
-  },
-  "software-engineering": {
-    title: "Software Engineering",
-    description: "Build robust, scalable software systems and applications",
-    duration: "8-12 months",
-    level: "Intermediate to Advanced",
-    rating: 4.8,
-    students: "55K+",
-    color: "from-slate-600 to-gray-600",
-    roadmap: [
+    resources: [
       {
-        phase: "Programming Fundamentals",
-        duration: "4-6 weeks",
-        topics: [
-          "Programming Languages (Java/Python/C++)",
-          "Data Structures & Algorithms",
-          "Object-Oriented Programming",
-          "Problem Solving Techniques",
-          "Code Quality & Standards"
-        ]
-      },
-      {
-        phase: "Software Design",
-        duration: "6-8 weeks",
-        topics: [
-          "Software Design Patterns",
-          "System Architecture",
-          "Database Design",
-          "API Design",
-          "Software Requirements"
-        ]
-      },
-      {
-        phase: "Development Practices",
-        duration: "8-10 weeks",
-        topics: [
-          "Version Control (Git)",
-          "Testing Strategies",
-          "Code Review Process",
-          "Debugging Techniques",
-          "Performance Optimization"
-        ]
-      },
-      {
-        phase: "Advanced Engineering",
-        duration: "6-8 weeks",
-        topics: [
-          "Scalability & Reliability",
-          "Security Best Practices",
-          "DevOps Integration",
-          "Monitoring & Logging",
-          "Technical Leadership"
+        type: "Libraries",
+        items: [
+          { name: "Hugging Face Transformers", url: "#" },
+          { name: "spaCy", url: "#" }
         ]
       }
     ],
-    freeResources: [
-      { name: "Clean Code by Robert Martin", url: "#", type: "Book" },
-      { name: "System Design Primer", url: "#", type: "Guide" },
-      { name: "LeetCode Practice", url: "#", type: "Platform" },
-      { name: "Software Engineering Blogs", url: "#", type: "Blog" }
-    ],
-    paidResources: [
-      { name: "Software Engineering Fundamentals", url: "#", type: "Course", platform: "Pluralsight", price: "$29/month" },
-      { name: "System Design Interview Course", url: "#", type: "Course", platform: "Educative", price: "$79" }
-    ],
     certifications: [
-      { name: "Oracle Java Certification", provider: "Oracle", level: "Professional" },
-      { name: "AWS Developer Associate", provider: "Amazon", level: "Associate" },
-      { name: "Microsoft Certified Developer", provider: "Microsoft", level: "Associate" },
-      { name: "Google Cloud Developer", provider: "Google", level: "Professional" }
-    ],
-    advancedSkills: [
-      "Distributed Systems",
-      "Microservices Architecture",
-      "Event-Driven Architecture",
-      "Performance Engineering",
-      "Security Engineering",
-      "Technical Writing",
-      "Mentoring & Leadership",
-      "Product Engineering"
+      { name: "NLP Specialization", provider: "DeepLearning.AI", difficulty: "Advanced", duration: "5 months" },
+      { name: "Advanced NLP", provider: "Hugging Face", difficulty: "Professional", duration: "3 months" }
     ],
     careerPaths: [
-      "Software Engineer",
-      "Senior Software Engineer",
-      "Technical Lead",
-      "Software Architect",
-      "Engineering Manager",
-      "Principal Engineer",
-      "CTO"
+      { title: "NLP Engineer", salary: "$100,000 - $175,000", description: "Build language processing systems", skills: ["Python", "Transformers", "Deep Learning"] },
+      { title: "Conversational AI Developer", salary: "$95,000 - $165,000", description: "Create chatbots and voice assistants", skills: ["Chatbots", "Dialog Systems", "Voice AI"] }
     ]
   },
-  "database-administration": {
-    title: "Database Administration",
-    description: "Manage and optimize database systems for performance and reliability",
-    duration: "5-7 months",
-    level: "Intermediate",
+  "robotics": {
+    title: "Robotics Engineering",
+    description: "Design, build, and program robots for various applications including industrial automation and AI.",
+    duration: "18-24 months",
+    level: "Advanced",
     rating: 4.4,
-    students: "26K+",
-    color: "from-emerald-500 to-teal-500",
+    students: 6420,
+    color: "from-purple-500 to-indigo-600",
+    advancedSkills: ["ROS", "Robot Kinematics", "Control Systems", "Computer Vision", "Sensor Integration", "Path Planning", "SLAM", "Embedded Systems"],
     roadmap: [
       {
-        phase: "Database Fundamentals",
-        duration: "3-4 weeks",
+        phase: "Robotics Fundamentals",
+        duration: "4-6 months",
         topics: [
-          "Database Concepts & Types",
-          "Relational Database Theory",
-          "SQL Fundamentals",
-          "Database Design Principles",
-          "Normalization & ERD"
+          "Introduction to Robotics",
+          "Robot Kinematics",
+          "Forward and Inverse Kinematics",
+          "Robot Dynamics",
+          "Control Theory",
+          "PID Controllers",
+          "Sensors and Actuators",
+          "Robot Operating System (ROS)"
         ]
       },
       {
-        phase: "Database Administration",
-        duration: "6-8 weeks",
+        phase: "Robot Programming",
+        duration: "5-6 months",
         topics: [
-          "Installation & Configuration",
-          "User Management & Security",
-          "Backup & Recovery",
-          "Performance Monitoring",
-          "Maintenance Procedures"
+          "ROS Architecture",
+          "ROS Nodes and Topics",
+          "Robot Simulation (Gazebo)",
+          "Python for Robotics",
+          "C++ for Real-time Systems",
+          "Embedded Programming",
+          "Arduino and Raspberry Pi",
+          "Motor Control and PWM"
         ]
       },
       {
-        phase: "Advanced Topics",
-        duration: "6-8 weeks",
+        phase: "Perception and Navigation",
+        duration: "5-6 months",
         topics: [
-          "Query Optimization",
-          "Index Management",
-          "Replication & Clustering",
-          "Data Warehousing",
-          "NoSQL Databases"
+          "Computer Vision for Robots",
+          "LIDAR and Camera Integration",
+          "SLAM (Simultaneous Localization and Mapping)",
+          "Path Planning Algorithms",
+          "Obstacle Avoidance",
+          "Localization Techniques",
+          "Mapping and Navigation",
+          "Multi-sensor Fusion"
         ]
       },
       {
-        phase: "Specialized Skills",
-        duration: "4-6 weeks",
+        phase: "Advanced Robotics",
+        duration: "4-6 months",
         topics: [
-          "Cloud Databases",
-          "Big Data Technologies",
-          "Database Migration",
-          "Disaster Recovery",
-          "Compliance & Auditing"
+          "Machine Learning for Robotics",
+          "Reinforcement Learning",
+          "Human-Robot Interaction",
+          "Swarm Robotics",
+          "Autonomous Systems",
+          "Industrial Automation",
+          "Robot Safety and Ethics",
+          "Robotics Project Development"
         ]
       }
     ],
-    freeResources: [
-      { name: "PostgreSQL Tutorial", url: "#", type: "Tutorial" },
-      { name: "MySQL Documentation", url: "#", type: "Documentation" },
-      { name: "MongoDB University", url: "#", type: "Course" },
-      { name: "SQL Practice", url: "#", type: "Platform" }
-    ],
-    paidResources: [
-      { name: "Oracle Database Administration", url: "#", type: "Course", platform: "Oracle University", price: "$4000" },
-      { name: "Microsoft SQL Server Training", url: "#", type: "Course", platform: "Microsoft", price: "$2000" }
+    resources: [
+      {
+        type: "Platforms",
+        items: [
+          { name: "ROS (Robot Operating System)", url: "#" },
+          { name: "Gazebo Simulator", url: "#" }
+        ]
+      }
     ],
     certifications: [
-      { name: "Oracle Database Administrator", provider: "Oracle", level: "Professional" },
-      { name: "Microsoft SQL Server DBA", provider: "Microsoft", level: "Expert" },
-      { name: "MongoDB Certified DBA", provider: "MongoDB", level: "Professional" },
-      { name: "AWS Database Specialty", provider: "Amazon", level: "Specialty" }
-    ],
-    advancedSkills: [
-      "Database Security",
-      "Performance Tuning",
-      "High Availability",
-      "Data Analytics",
-      "Cloud Migration",
-      "Automation Scripts",
-      "Capacity Planning",
-      "Data Governance"
+      { name: "ROS Developer", provider: "The Construct", difficulty: "Intermediate", duration: "4 months" },
+      { name: "Robotics Specialization", provider: "Penn", difficulty: "Advanced", duration: "8 months" }
     ],
     careerPaths: [
-      "Database Administrator",
-      "Database Developer",
-      "Data Architect",
-      "Database Analyst",
-      "Senior DBA",
-      "Database Manager",
-      "Data Engineer"
+      { title: "Robotics Engineer", salary: "$85,000 - $145,000", description: "Design and build robotic systems", skills: ["ROS", "Control Systems", "Programming"] },
+      { title: "Automation Engineer", salary: "$75,000 - $125,000", description: "Automate industrial processes", skills: ["PLC", "Industrial Robots", "Process Control"] }
     ]
   },
   "quantum-computing": {
     title: "Quantum Computing",
-    description: "Explore the future of computing with quantum mechanics and algorithms",
-    duration: "10-14 months",
-    level: "Advanced",
-    rating: 4.3,
-    students: "12K+",
-    color: "from-purple-600 to-indigo-600",
+    description: "Explore quantum algorithms, quantum programming, and the future of quantum information processing.",
+    duration: "20-24 months",
+    level: "Expert",
+    rating: 4.2,
+    students: 3850,
+    color: "from-violet-500 to-purple-700",
+    advancedSkills: ["Quantum Algorithms", "Qiskit", "Quantum Gates", "Quantum Entanglement", "Quantum Cryptography", "NISQ", "Quantum ML", "Quantum Simulation"],
     roadmap: [
       {
-        phase: "Mathematical Foundations",
-        duration: "6-8 weeks",
+        phase: "Quantum Foundations",
+        duration: "5-6 months",
         topics: [
-          "Linear Algebra & Complex Numbers",
           "Quantum Mechanics Basics",
-          "Probability Theory",
-          "Vector Spaces & Matrices",
-          "Mathematical Notation"
-        ]
-      },
-      {
-        phase: "Quantum Fundamentals",
-        duration: "8-10 weeks",
-        topics: [
-          "Qubits & Quantum States",
-          "Quantum Gates & Circuits",
-          "Quantum Entanglement",
+          "Linear Algebra for Quantum",
+          "Complex Numbers and Vectors",
+          "Quantum States and Qubits",
           "Quantum Superposition",
-          "Measurement & Observation"
-        ]
-      },
-      {
-        phase: "Quantum Algorithms",
-        duration: "10-12 weeks",
-        topics: [
-          "Quantum Fourier Transform",
-          "Shor's Algorithm",
-          "Grover's Algorithm",
-          "Quantum Error Correction",
-          "Variational Quantum Algorithms"
+          "Quantum Entanglement",
+          "Quantum Measurement",
+          "Quantum Information Theory"
         ]
       },
       {
         phase: "Quantum Programming",
-        duration: "8-10 weeks",
+        duration: "5-6 months",
         topics: [
-          "Qiskit Programming",
-          "Cirq & PennyLane",
-          "Quantum Hardware",
-          "NISQ Applications",
-          "Quantum Machine Learning"
+          "Quantum Gates and Circuits",
+          "Quantum Programming Languages",
+          "Qiskit Framework",
+          "Cirq and PennyLane",
+          "Quantum Simulators",
+          "Quantum Circuit Design",
+          "Quantum Error Correction",
+          "Quantum Hardware Platforms"
+        ]
+      },
+      {
+        phase: "Quantum Algorithms",
+        duration: "5-6 months",
+        topics: [
+          "Shor's Algorithm",
+          "Grover's Search Algorithm",
+          "Quantum Fourier Transform",
+          "Variational Quantum Eigensolver",
+          "Quantum Approximate Optimization",
+          "Quantum Machine Learning",
+          "Quantum Simulation",
+          "Quantum Cryptography"
+        ]
+      },
+      {
+        phase: "Advanced Quantum Computing",
+        duration: "5-6 months",
+        topics: [
+          "NISQ Era Computing",
+          "Quantum Advantage",
+          "Quantum Error Mitigation",
+          "Quantum Cloud Computing",
+          "Quantum Hardware Design",
+          "Quantum Applications",
+          "Quantum Research Methods",
+          "Quantum Computing Project"
         ]
       }
     ],
-    freeResources: [
-      { name: "IBM Qiskit Textbook", url: "#", type: "Book" },
-      { name: "Microsoft Quantum Development Kit", url: "#", type: "Platform" },
-      { name: "Quantum Computing: An Applied Approach", url: "#", type: "Course" },
-      { name: "Quantum Country", url: "#", type: "Interactive" }
-    ],
-    paidResources: [
-      { name: "Quantum Computing Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
-      { name: "Quantum Computing Bootcamp", url: "#", type: "Course", platform: "Udemy", price: "$149" }
+    resources: [
+      {
+        type: "Platforms",
+        items: [
+          { name: "IBM Quantum Experience", url: "#" },
+          { name: "Qiskit Textbook", url: "#" }
+        ]
+      }
     ],
     certifications: [
-      { name: "IBM Quantum Developer", provider: "IBM", level: "Professional" },
-      { name: "Microsoft Quantum Development", provider: "Microsoft", level: "Associate" },
-      { name: "Google Quantum Certification", provider: "Google", level: "Professional" }
-    ],
-    advancedSkills: [
-      "Quantum Error Correction",
-      "Quantum Cryptography",
-      "Quantum Simulation",
-      "Quantum Optimization",
-      "Quantum Chemistry",
-      "Quantum Finance",
-      "Quantum Neural Networks",
-      "Quantum Hardware Design"
+      { name: "IBM Quantum Developer", provider: "IBM", difficulty: "Advanced", duration: "6 months" },
+      { name: "Quantum Computing Fundamentals", provider: "Microsoft", difficulty: "Intermediate", duration: "4 months" }
     ],
     careerPaths: [
-      "Quantum Research Scientist",
-      "Quantum Software Engineer",
-      "Quantum Algorithm Developer",
-      "Quantum Hardware Engineer",
-      "Quantum Consultant",
-      "Quantum Product Manager",
-      "Academic Researcher"
+      { title: "Quantum Research Scientist", salary: "$120,000 - $200,000", description: "Research quantum algorithms", skills: ["Quantum Physics", "Mathematics", "Programming"] },
+      { title: "Quantum Software Engineer", salary: "$110,000 - $180,000", description: "Develop quantum software", skills: ["Qiskit", "Quantum Programming", "Algorithms"] }
     ]
   },
-  "robotics-engineering": {
-    title: "Robotics Engineering",
-    description: "Design and build intelligent robotic systems and autonomous machines",
-    duration: "9-12 months",
-    level: "Advanced",
-    rating: 4.6,
-    students: "18K+",
-    color: "from-orange-500 to-red-500",
+  "game-development": {
+    title: "Game Development",
+    description: "Create engaging games using modern game engines, programming languages, and design principles.",
+    duration: "12-18 months",
+    level: "Intermediate",
+    rating: 4.3,
+    students: 14650,
+    color: "from-red-500 to-pink-600",
+    advancedSkills: ["Unity", "Unreal Engine", "C#", "C++", "Game Design", "3D Modeling", "Animation", "Multiplayer"],
     roadmap: [
       {
-        phase: "Engineering Fundamentals",
-        duration: "4-6 weeks",
+        phase: "Game Development Basics",
+        duration: "3-4 months",
         topics: [
-          "Mechanical Engineering Basics",
-          "Electrical Engineering Fundamentals",
-          "Control Systems Theory",
-          "Mathematics for Robotics",
-          "Physics & Dynamics"
+          "Game Development Overview",
+          "Game Design Principles",
+          "Game Engines Comparison",
+          "Programming for Games",
+          "Mathematics for Games",
+          "Game Physics Basics",
+          "Asset Management",
+          "Version Control for Games"
         ]
       },
       {
-        phase: "Programming & Algorithms",
-        duration: "6-8 weeks",
+        phase: "Unity Development",
+        duration: "4-5 months",
         topics: [
-          "C++ for Robotics",
-          "Python for Automation",
-          "ROS (Robot Operating System)",
-          "Path Planning Algorithms",
-          "Computer Vision Basics"
+          "Unity Interface and Workflow",
+          "C# Programming for Unity",
+          "GameObjects and Components",
+          "Unity Physics System",
+          "Animation and Timeline",
+          "Unity UI System",
+          "Audio Implementation",
+          "2D and 3D Game Development"
         ]
       },
       {
-        phase: "Mechanical Design",
-        duration: "8-10 weeks",
+        phase: "Advanced Game Systems",
+        duration: "3-4 months",
         topics: [
-          "CAD Design & Modeling",
-          "Actuators & Sensors",
-          "Kinematics & Dynamics",
-          "Materials Selection",
-          "3D Printing & Manufacturing"
+          "Game State Management",
+          "Save and Load Systems",
+          "Inventory and Item Systems",
+          "AI and Pathfinding",
+          "Multiplayer Networking",
+          "Performance Optimization",
+          "Mobile Game Development",
+          "Platform-specific Features"
         ]
       },
       {
-        phase: "Advanced Systems",
-        duration: "10-12 weeks",
+        phase: "Game Polish & Release",
+        duration: "2-5 months",
         topics: [
-          "Machine Learning for Robotics",
-          "Autonomous Navigation",
-          "Human-Robot Interaction",
-          "Swarm Robotics",
-          "Industrial Automation"
+          "Game Testing and QA",
+          "User Interface Design",
+          "Game Balancing",
+          "Monetization Strategies",
+          "App Store Submission",
+          "Marketing for Indies",
+          "Post-launch Support",
+          "Game Portfolio Development"
         ]
       }
     ],
-    freeResources: [
-      { name: "ROS Tutorials", url: "#", type: "Tutorial" },
-      { name: "MIT OpenCourseWare Robotics", url: "#", type: "Course" },
-      { name: "Arduino Project Hub", url: "#", type: "Platform" },
-      { name: "Robotics System Toolbox", url: "#", type: "Documentation" }
-    ],
-    paidResources: [
-      { name: "Robotics Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
-      { name: "Advanced Robotics Course", url: "#", type: "Course", platform: "edX", price: "$99" }
+    resources: [
+      {
+        type: "Engines",
+        items: [
+          { name: "Unity", url: "#" },
+          { name: "Unreal Engine", url: "#" }
+        ]
+      }
     ],
     certifications: [
-      { name: "Certified Robotics Engineer", provider: "IEEE", level: "Professional" },
-      { name: "Industrial Automation Certification", provider: "Siemens", level: "Professional" },
-      { name: "ROS Developer Certification", provider: "Open Robotics", level: "Associate" }
-    ],
-    advancedSkills: [
-      "Autonomous Vehicles",
-      "Medical Robotics",
-      "Space Robotics",
-      "Underwater Robotics",
-      "Soft Robotics",
-      "Bio-inspired Robotics",
-      "Collaborative Robots",
-      "Robotic Process Automation"
+      { name: "Unity Certified Developer", provider: "Unity", difficulty: "Intermediate", duration: "3 months" },
+      { name: "Unreal Engine Developer", provider: "Epic Games", difficulty: "Intermediate", duration: "4 months" }
     ],
     careerPaths: [
-      "Robotics Engineer",
-      "Automation Engineer",
-      "Control Systems Engineer",
-      "Robotics Researcher",
-      "Field Service Engineer",
-      "Robotics Product Manager",
-      "Systems Integration Engineer"
+      { title: "Game Developer", salary: "$60,000 - $110,000", description: "Create games and interactive experiences", skills: ["Unity", "C#", "Game Design"] },
+      { title: "Game Designer", salary: "$55,000 - $95,000", description: "Design game mechanics and experiences", skills: ["Game Design", "Prototyping", "User Experience"] }
+    ]
+  },
+  "iot-development": {
+    title: "Internet of Things (IoT)",
+    description: "Build connected devices and IoT systems that communicate and share data across networks.",
+    duration: "14-18 months",
+    level: "Advanced",
+    rating: 4.4,
+    students: 8950,
+    color: "from-emerald-500 to-teal-600",
+    advancedSkills: ["Arduino", "Raspberry Pi", "Embedded C", "MQTT", "LoRaWAN", "Edge Computing", "IoT Security", "Cloud Integration"],
+    roadmap: [
+      {
+        phase: "IoT Fundamentals",
+        duration: "3-4 months",
+        topics: [
+          "Introduction to IoT",
+          "IoT Architecture",
+          "Embedded Systems Basics",
+          "Microcontrollers vs Microprocessors",
+          "Sensors and Actuators",
+          "Communication Protocols",
+          "Power Management",
+          "IoT Use Cases and Applications"
+        ]
+      },
+      {
+        phase: "Hardware Programming",
+        duration: "4-5 months",
+        topics: [
+          "Arduino Programming",
+          "Raspberry Pi Development",
+          "ESP32 and ESP8266",
+          "Embedded C Programming",
+          "GPIO and Peripheral Control",
+          "Analog and Digital Interfaces",
+          "Real-time Operating Systems",
+          "Hardware Debugging"
+        ]
+      },
+      {
+        phase: "Connectivity & Communication",
+        duration: "4-5 months",
+        topics: [
+          "WiFi and Bluetooth",
+          "LoRaWAN and SigFox",
+          "Cellular IoT (NB-IoT, LTE-M)",
+          "MQTT Protocol",
+          "CoAP and HTTP",
+          "WebSocket Communication",
+          "Edge Computing",
+          "Gateway Development"
+        ]
+      },
+      {
+        phase: "IoT Systems & Security",
+        duration: "3-4 months",
+        topics: [
+          "Cloud Integration (AWS IoT, Azure IoT)",
+          "Data Analytics for IoT",
+          "Device Management",
+          "OTA Updates",
+          "IoT Security Best Practices",
+          "Encryption and Authentication",
+          "Industrial IoT (IIoT)",
+          "IoT Project Development"
+        ]
+      }
+    ],
+    resources: [
+      {
+        type: "Platforms",
+        items: [
+          { name: "Arduino IDE", url: "#" },
+          { name: "AWS IoT Core", url: "#" }
+        ]
+      }
+    ],
+    certifications: [
+      { name: "AWS IoT Specialty", provider: "Amazon", difficulty: "Professional", duration: "4 months" },
+      { name: "IoT Developer", provider: "Microsoft", difficulty: "Intermediate", duration: "3 months" }
+    ],
+    careerPaths: [
+      { title: "IoT Developer", salary: "$75,000 - $125,000", description: "Build IoT solutions", skills: ["Embedded Systems", "Cloud", "Networking"] },
+      { title: "IoT Architect", salary: "$95,000 - $155,000", description: "Design IoT system architecture", skills: ["System Design", "Security", "Scalability"] }
+    ]
+  },
+  "ar-vr-development": {
+    title: "AR/VR Development",
+    description: "Create immersive augmented and virtual reality experiences using cutting-edge technologies.",
+    duration: "12-16 months",
+    level: "Advanced",
+    rating: 4.2,
+    students: 7250,
+    color: "from-fuchsia-500 to-violet-600",
+    advancedSkills: ["Unity AR/VR", "Unreal Engine VR", "ARKit", "ARCore", "Oculus SDK", "3D Modeling", "Spatial Computing", "Hand Tracking"],
+    roadmap: [
+      {
+        phase: "3D Fundamentals",
+        duration: "3-4 months",
+        topics: [
+          "3D Mathematics and Geometry",
+          "3D Coordinate Systems",
+          "Vectors and Matrices",
+          "3D Transformations",
+          "3D Modeling Basics",
+          "Texturing and Materials",
+          "Lighting and Shading",
+          "3D Animation Principles"
+        ]
+      },
+      {
+        phase: "VR Development",
+        duration: "4-5 months",
+        topics: [
+          "VR Technology Overview",
+          "Unity VR Development",
+          "Oculus SDK Integration",
+          "SteamVR Development",
+          "VR Interaction Design",
+          "Hand Tracking and Controllers",
+          "Locomotion in VR",
+          "VR User Experience Design"
+        ]
+      },
+      {
+        phase: "AR Development",
+        duration: "3-4 months",
+        topics: [
+          "AR Technology Overview",
+          "ARKit for iOS",
+          "ARCore for Android",
+          "Unity AR Foundation",
+          "Marker-based AR",
+          "Markerless AR Tracking",
+          "Object Recognition",
+          "AR User Interface Design"
+        ]
+      },
+      {
+        phase: "Advanced AR/VR",
+        duration: "2-3 months",
+        topics: [
+          "Mixed Reality Development",
+          "WebXR Development",
+          "Spatial Computing",
+          "Multi-user AR/VR",
+          "Performance Optimization",
+          "Platform Deployment",
+          "AR/VR Analytics",
+          "Immersive Project Portfolio"
+        ]
+      }
+    ],
+    resources: [
+      {
+        type: "SDKs",
+        items: [
+          { name: "Unity XR Toolkit", url: "#" },
+          { name: "Oculus SDK", url: "#" }
+        ]
+      }
+    ],
+    certifications: [
+      { name: "Unity XR Developer", provider: "Unity", difficulty: "Advanced", duration: "4 months" },
+      { name: "Meta AR/VR Developer", provider: "Meta", difficulty: "Intermediate", duration: "3 months" }
+    ],
+    careerPaths: [
+      { title: "AR/VR Developer", salary: "$80,000 - $140,000", description: "Create immersive experiences", skills: ["Unity", "3D Programming", "UX Design"] },
+      { title: "XR Designer", salary: "$70,000 - $120,000", description: "Design immersive user experiences", skills: ["3D Design", "User Experience", "Prototyping"] }
+    ]
+  },
+  "big-data-analytics": {
+    title: "Big Data Analytics",
+    description: "Process and analyze large datasets using distributed computing frameworks and advanced analytics.",
+    duration: "14-18 months",
+    level: "Advanced",
+    rating: 4.5,
+    students: 10850,
+    color: "from-amber-500 to-orange-600",
+    advancedSkills: ["Apache Spark", "Hadoop", "Kafka", "Scala", "Python", "SQL", "NoSQL", "Data Warehousing"],
+    roadmap: [
+      {
+        phase: "Big Data Fundamentals",
+        duration: "3-4 months",
+        topics: [
+          "Big Data Concepts",
+          "Distributed Systems",
+          "CAP Theorem",
+          "Data Storage Solutions",
+          "SQL vs NoSQL",
+          "Data Formats (JSON, Parquet, Avro)",
+          "Data Ingestion Patterns",
+          "Batch vs Stream Processing"
+        ]
+      },
+      {
+        phase: "Hadoop Ecosystem",
+        duration: "4-5 months",
+        topics: [
+          "Hadoop Architecture",
+          "HDFS (Hadoop Distributed File System)",
+          "MapReduce Programming",
+          "Apache Hive",
+          "Apache Pig",
+          "HBase Database",
+          "Apache Sqoop",
+          "Hadoop Cluster Management"
+        ]
+      },
+      {
+        phase: "Apache Spark",
+        duration: "4-5 months",
+        topics: [
+          "Spark Architecture",
+          "Spark Core and RDDs",
+          "Spark SQL",
+          "Spark Streaming",
+          "MLlib (Machine Learning)",
+          "GraphX (Graph Processing)",
+          "Spark Performance Tuning",
+          "Scala Programming for Spark"
+        ]
+      },
+      {
+        phase: "Advanced Analytics",
+        duration: "3-4 months",
+        topics: [
+          "Apache Kafka",
+          "Real-time Analytics",
+          "Data Lakes and Warehouses",
+          "Apache Airflow",
+          "Elasticsearch",
+          "Cloud Big Data Services",
+          "Data Pipeline Design",
+          "Big Data Project Portfolio"
+        ]
+      }
+    ],
+    resources: [
+      {
+        type: "Platforms",
+        items: [
+          { name: "Apache Spark", url: "#" },
+          { name: "Hadoop", url: "#" }
+        ]
+      }
+    ],
+    certifications: [
+      { name: "Cloudera Data Engineer", provider: "Cloudera", difficulty: "Professional", duration: "4 months" },
+      { name: "Spark Developer", provider: "Databricks", difficulty: "Intermediate", duration: "3 months" }
+    ],
+    careerPaths: [
+      { title: "Big Data Engineer", salary: "$95,000 - $155,000", description: "Build data processing systems", skills: ["Spark", "Hadoop", "Python"] },
+      { title: "Data Architect", salary: "$110,000 - $175,000", description: "Design data infrastructure", skills: ["System Design", "Data Modeling", "Architecture"] }
+    ]
+  },
+  "ui-ux-design": {
+    title: "UI/UX Design",
+    description: "Create intuitive and beautiful user interfaces and experiences for digital products.",
+    duration: "8-12 months",
+    level: "Beginner",
+    rating: 4.4,
+    students: 19750,
+    color: "from-rose-500 to-pink-600",
+    advancedSkills: ["Figma", "Adobe XD", "Sketch", "Prototyping", "User Research", "Wireframing", "Design Systems", "Usability Testing"],
+    roadmap: [
+      {
+        phase: "Design Fundamentals",
+        duration: "2-3 months",
+        topics: [
+          "Design Principles",
+          "Color Theory",
+          "Typography",
+          "Layout and Composition",
+          "Visual Hierarchy",
+          "Design Psychology",
+          "Accessibility in Design",
+          "Design History and Trends"
+        ]
+      },
+      {
+        phase: "UI Design",
+        duration: "3-4 months",
+        topics: [
+          "Interface Design Principles",
+          "Wireframing Techniques",
+          "Visual Design",
+          "Icon Design",
+          "Button and Form Design",
+          "Navigation Design",
+          "Responsive Design",
+          "Design Tools (Figma, Adobe XD)"
+        ]
+      },
+      {
+        phase: "UX Design",
+        duration: "2-3 months",
+        topics: [
+          "User Research Methods",
+          "User Personas",
+          "User Journey Mapping",
+          "Information Architecture",
+          "Interaction Design",
+          "Prototyping",
+          "Usability Testing",
+          "A/B Testing"
+        ]
+      },
+      {
+        phase: "Advanced Design",
+        duration: "1-2 months",
+        topics: [
+          "Design Systems",
+          "Component Libraries",
+          "Design Handoff",
+          "Design Collaboration",
+          "Motion Design",
+          "Mobile App Design",
+          "Web Design Best Practices",
+          "Design Portfolio Development"
+        ]
+      }
+    ],
+    resources: [
+      {
+        type: "Tools",
+        items: [
+          { name: "Figma", url: "#" },
+          { name: "Adobe Creative Suite", url: "#" }
+        ]
+      }
+    ],
+    certifications: [
+      { name: "Google UX Design", provider: "Google", difficulty: "Beginner", duration: "6 months" },
+      { name: "Adobe Certified Expert", provider: "Adobe", difficulty: "Intermediate", duration: "3 months" }
+    ],
+    careerPaths: [
+      { title: "UI Designer", salary: "$55,000 - $95,000", description: "Design user interfaces", skills: ["Figma", "Visual Design", "Prototyping"] },
+      { title: "UX Designer", salary: "$65,000 - $110,000", description: "Research and design user experiences", skills: ["User Research", "Wireframing", "Testing"] }
     ]
   },
   "digital-marketing": {
     title: "Digital Marketing",
-    description: "Master online marketing strategies and digital customer engagement",
-    duration: "4-6 months",
-    level: "Beginner to Intermediate",
-    rating: 4.4,
-    students: "67K+",
-    color: "from-green-400 to-blue-500",
+    description: "Master online marketing strategies, analytics, and tools to grow businesses in the digital age.",
+    duration: "6-10 months",
+    level: "Beginner",
+    rating: 4.2,
+    students: 25650,
+    color: "from-sky-500 to-blue-600",
+    advancedSkills: ["SEO", "SEM", "Social Media Marketing", "Content Marketing", "Email Marketing", "Analytics", "PPC", "Conversion Optimization"],
     roadmap: [
       {
         phase: "Marketing Fundamentals",
-        duration: "2-3 weeks",
+        duration: "2-3 months",
         topics: [
           "Digital Marketing Overview",
-          "Consumer Behavior",
           "Marketing Strategy",
-          "Brand Management",
-          "Market Research"
+          "Customer Personas",
+          "Customer Journey",
+          "Brand Building",
+          "Marketing Channels",
+          "KPIs and Metrics",
+          "Marketing Psychology"
+        ]
+      },
+      {
+        phase: "Search Marketing",
+        duration: "2-3 months",
+        topics: [
+          "Search Engine Optimization (SEO)",
+          "Keyword Research",
+          "On-page SEO",
+          "Off-page SEO",
+          "Technical SEO",
+          "Google Ads (PPC)",
+          "Search Engine Marketing (SEM)",
+          "Local SEO"
         ]
       },
       {
         phase: "Content & Social Media",
-        duration: "6-8 weeks",
+        duration: "1-2 months",
         topics: [
           "Content Marketing Strategy",
+          "Content Creation",
           "Social Media Marketing",
-          "Influencer Marketing",
-          "Video Marketing",
-          "Community Management"
-        ]
-      },
-      {
-        phase: "Paid Advertising",
-        duration: "6-8 weeks",
-        topics: [
-          "Google Ads & PPC",
-          "Facebook & Instagram Ads",
-          "Display Advertising",
-          "Retargeting Campaigns",
-          "Attribution Modeling"
+          "Facebook and Instagram Ads",
+          "LinkedIn Marketing",
+          "Twitter Marketing",
+          "YouTube Marketing",
+          "Influencer Marketing"
         ]
       },
       {
         phase: "Analytics & Optimization",
-        duration: "4-6 weeks",
+        duration: "1-2 months",
         topics: [
           "Google Analytics",
+          "Web Analytics",
           "Conversion Rate Optimization",
           "A/B Testing",
+          "Email Marketing",
           "Marketing Automation",
-          "ROI Analysis"
+          "Attribution Modeling",
+          "Marketing Campaign Analysis"
         ]
       }
     ],
-    freeResources: [
-      { name: "Google Digital Marketing Course", url: "#", type: "Course" },
-      { name: "HubSpot Academy", url: "#", type: "Platform" },
-      { name: "Facebook Blueprint", url: "#", type: "Course" },
-      { name: "Moz SEO Learning Center", url: "#", type: "Guide" }
-    ],
-    paidResources: [
-      { name: "Digital Marketing Specialization", url: "#", type: "Course", platform: "Coursera", price: "$39/month" },
-      { name: "Advanced Digital Marketing", url: "#", type: "Course", platform: "Udemy", price: "$79" }
+    resources: [
+      {
+        type: "Platforms",
+        items: [
+          { name: "Google Analytics", url: "#" },
+          { name: "Google Ads", url: "#" }
+        ]
+      }
     ],
     certifications: [
-      { name: "Google Ads Certification", provider: "Google", level: "Professional" },
-      { name: "Facebook Blueprint Certification", provider: "Meta", level: "Professional" },
-      { name: "HubSpot Content Marketing", provider: "HubSpot", level: "Associate" },
-      { name: "Google Analytics Certification", provider: "Google", level: "Professional" }
-    ],
-    advancedSkills: [
-      "Marketing Automation",
-      "Customer Journey Mapping",
-      "Personalization",
-      "Voice Search Optimization",
-      "AI in Marketing",
-      "Omnichannel Marketing",
-      "Growth Hacking",
-      "Conversion Optimization"
+      { name: "Google Ads Certification", provider: "Google", difficulty: "Intermediate", duration: "2 months" },
+      { name: "Facebook Blueprint", provider: "Meta", difficulty: "Intermediate", duration: "2 months" }
     ],
     careerPaths: [
-      "Digital Marketing Manager",
-      "Social Media Manager",
-      "Content Marketing Manager",
-      "PPC Specialist",
-      "SEO Specialist",
-      "Marketing Analyst",
-      "Growth Marketing Manager"
+      { title: "Digital Marketing Specialist", salary: "$45,000 - $75,000", description: "Execute digital marketing campaigns", skills: ["SEO", "PPC", "Analytics"] },
+      { title: "Marketing Manager", salary: "$60,000 - $100,000", description: "Lead marketing strategy", skills: ["Strategy", "Team Management", "ROI Analysis"] }
+    ]
+  },
+  "business-analytics": {
+    title: "Business Analytics",
+    description: "Use data analysis and statistical methods to drive business decisions and strategy.",
+    duration: "10-14 months",
+    level: "Intermediate",
+    rating: 4.3,
+    students: 14250,
+    color: "from-teal-500 to-cyan-600",
+    advancedSkills: ["Excel", "SQL", "Tableau", "Power BI", "Python", "R", "Statistical Analysis", "Business Intelligence"],
+    roadmap: [
+      {
+        phase: "Analytics Fundamentals",
+        duration: "3-4 months",
+        topics: [
+          "Business Analytics Overview",
+          "Data Types and Sources",
+          "Descriptive Analytics",
+          "Diagnostic Analytics",
+          "Predictive Analytics",
+          "Prescriptive Analytics",
+          "KPIs and Metrics",
+          "Excel for Analytics"
+        ]
+      },
+      {
+        phase: "Data Analysis Tools",
+        duration: "3-4 months",
+        topics: [
+          "SQL for Business Analysis",
+          "Advanced Excel Techniques",
+          "Power BI Fundamentals",
+          "Tableau Basics",
+          "Data Visualization Principles",
+          "Dashboard Design",
+          "Statistical Analysis",
+          "Regression Analysis"
+        ]
+      },
+      {
+        phase: "Advanced Analytics",
+        duration: "2-3 months",
+        topics: [
+          "Python for Business Analytics",
+          "R Programming",
+          "Time Series Analysis",
+          "Customer Segmentation",
+          "Market Basket Analysis",
+          "Cohort Analysis",
+          "Forecasting Methods",
+          "A/B Testing for Business"
+        ]
+      },
+      {
+        phase: "Business Intelligence",
+        duration: "2-3 months",
+        topics: [
+          "Data Warehousing Concepts",
+          "ETL Processes",
+          "Business Intelligence Architecture",
+          "Report Automation",
+          "Self-service Analytics",
+          "Data Governance",
+          "Performance Management",
+          "Analytics Project Portfolio"
+        ]
+      }
+    ],
+    resources: [
+      {
+        type: "Tools",
+        items: [
+          { name: "Power BI", url: "#" },
+          { name: "Tableau", url: "#" }
+        ]
+      }
+    ],
+    certifications: [
+      { name: "Microsoft Power BI", provider: "Microsoft", difficulty: "Intermediate", duration: "3 months" },
+      { name: "Tableau Desktop Specialist", provider: "Tableau", difficulty: "Intermediate", duration: "2 months" }
+    ],
+    careerPaths: [
+      { title: "Business Analyst", salary: "$60,000 - $95,000", description: "Analyze business data and processes", skills: ["SQL", "Excel", "Business Intelligence"] },
+      { title: "Data Analyst", salary: "$55,000 - $85,000", description: "Extract insights from data", skills: ["Statistics", "Visualization", "Reporting"] }
     ]
   },
   "product-management": {
     title: "Product Management",
-    description: "Lead product strategy and drive successful product development",
-    duration: "5-7 months",
+    description: "Learn to manage product lifecycle, strategy, and development in tech companies.",
+    duration: "8-12 months",
     level: "Intermediate",
-    rating: 4.5,
-    students: "43K+",
-    color: "from-amber-500 to-orange-500",
+    rating: 4.1,
+    students: 11450,
+    color: "from-emerald-500 to-green-600",
+    advancedSkills: ["Product Strategy", "User Research", "Agile", "Roadmapping", "Analytics", "A/B Testing", "Stakeholder Management", "Go-to-Market"],
     roadmap: [
       {
-        phase: "Product Strategy",
-        duration: "3-4 weeks",
+        phase: "Product Fundamentals",
+        duration: "2-3 months",
         topics: [
-          "Product Vision & Strategy",
+          "Product Management Overview",
+          "Product Lifecycle",
+          "Product Strategy",
           "Market Research",
           "Competitive Analysis",
-          "Business Model Canvas",
-          "Product-Market Fit"
+          "Product-Market Fit",
+          "Value Proposition",
+          "Product Metrics"
         ]
       },
       {
         phase: "User Research & Design",
-        duration: "5-6 weeks",
+        duration: "2-3 months",
         topics: [
           "User Research Methods",
-          "Persona Development",
-          "User Journey Mapping",
+          "Customer Interviews",
+          "User Personas",
+          "Jobs-to-be-Done Framework",
+          "User Story Writing",
+          "Wireframing and Prototyping",
           "Design Thinking",
-          "Prototyping & Testing"
+          "Usability Testing"
         ]
       },
       {
-        phase: "Development & Execution",
-        duration: "6-8 weeks",
+        phase: "Product Development",
+        duration: "2-3 months",
         topics: [
-          "Agile & Scrum Methodologies",
-          "Roadmap Planning",
+          "Agile and Scrum",
+          "Product Roadmapping",
           "Feature Prioritization",
+          "Sprint Planning",
+          "Cross-functional Collaboration",
           "Technical Requirements",
-          "Sprint Planning"
+          "Quality Assurance",
+          "Release Management"
         ]
       },
       {
-        phase: "Launch & Growth",
-        duration: "4-6 weeks",
+        phase: "Product Growth",
+        duration: "2-3 months",
         topics: [
-          "Go-to-Market Strategy",
           "Product Analytics",
           "A/B Testing",
-          "Growth Metrics",
-          "Product Optimization"
+          "Growth Hacking",
+          "Go-to-Market Strategy",
+          "Product Marketing",
+          "Customer Success",
+          "Stakeholder Management",
+          "Product Portfolio Management"
         ]
       }
     ],
-    freeResources: [
-      { name: "Product School Resources", url: "#", type: "Platform" },
-      { name: "Mind the Product", url: "#", type: "Community" },
-      { name: "Product Hunt Maker Course", url: "#", type: "Course" },
-      { name: "Lean Startup Methodology", url: "#", type: "Framework" }
-    ],
-    paidResources: [
-      { name: "Product Management Certificate", url: "#", type: "Course", platform: "UC Berkeley", price: "$2500" },
-      { name: "Product Management Course", url: "#", type: "Course", platform: "Udacity", price: "$399/month" }
-    ],
-    certifications: [
-      { name: "Certified Product Manager", provider: "Product School", level: "Professional" },
-      { name: "Agile Certified Product Manager", provider: "Agile Alliance", level: "Professional" },
-      { name: "Google Product Management", provider: "Google", level: "Certificate" }
-    ],
-    advancedSkills: [
-      "Data-Driven Decision Making",
-      "Product Led Growth",
-      "Platform Strategy",
-      "API Product Management",
-      "B2B Product Strategy",
-      "AI Product Management",
-      "International Expansion",
-      "Product Portfolio Management"
-    ],
-    careerPaths: [
-      "Product Manager",
-      "Senior Product Manager",
-      "Principal Product Manager",
-      "Director of Product",
-      "VP of Product",
-      "Chief Product Officer",
-      "Product Consultant"
-    ]
-  },
-  "fintech": {
-    title: "Financial Technology (FinTech)",
-    description: "Innovate in financial services with technology solutions",
-    duration: "7-9 months",
-    level: "Intermediate to Advanced",
-    rating: 4.6,
-    students: "29K+",
-    color: "from-emerald-600 to-teal-600",
-    roadmap: [
+    resources: [
       {
-        phase: "Financial Fundamentals",
-        duration: "4-6 weeks",
-        topics: [
-          "Financial Markets Overview",
-          "Banking & Payment Systems",
-          "Investment Principles",
-          "Risk Management",
-          "Regulatory Compliance"
-        ]
-      },
-      {
-        phase: "Technology Stack",
-        duration: "6-8 weeks",
-        topics: [
-          "API Development",
-          "Database Security",
-          "Cloud Infrastructure",
-          "Microservices Architecture",
-          "Real-time Processing"
-        ]
-      },
-      {
-        phase: "Financial Applications",
-        duration: "8-10 weeks",
-        topics: [
-          "Payment Processing",
-          "Digital Wallets",
-          "Cryptocurrency & Blockchain",
-          "Robo-Advisors",
-          "Algorithmic Trading"
-        ]
-      },
-      {
-        phase: "Advanced FinTech",
-        duration: "6-8 weeks",
-        topics: [
-          "RegTech Solutions",
-          "InsurTech Applications",
-          "Open Banking",
-          "AI in Finance",
-          "Financial Data Analytics"
+        type: "Frameworks",
+        items: [
+          { name: "Product Management Tools", url: "#" },
+          { name: "Analytics Platforms", url: "#" }
         ]
       }
     ],
-    freeResources: [
-      { name: "FinTech Course by University of Hong Kong", url: "#", type: "Course" },
-      { name: "Stripe Documentation", url: "#", type: "Documentation" },
-      { name: "Plaid Developer Resources", url: "#", type: "Platform" },
-      { name: "Financial APIs Guide", url: "#", type: "Guide" }
-    ],
-    paidResources: [
-      { name: "FinTech Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
-      { name: "Blockchain in Finance", url: "#", type: "Course", platform: "edX", price: "$149" }
-    ],
     certifications: [
-      { name: "Certified FinTech Professional", provider: "FinTech Institute", level: "Professional" },
-      { name: "Blockchain in Finance", provider: "MIT", level: "Certificate" },
-      { name: "Financial Risk Manager", provider: "GARP", level: "Professional" }
-    ],
-    advancedSkills: [
-      "Quantitative Finance",
-      "Regulatory Technology",
-      "Digital Identity",
-      "Fraud Detection",
-      "High-Frequency Trading",
-      "Decentralized Finance",
-      "Central Bank Digital Currencies",
-      "ESG Technology"
+      { name: "Certified Scrum Product Owner", provider: "Scrum Alliance", difficulty: "Intermediate", duration: "1 month" },
+      { name: "Product Management Certificate", provider: "UC Berkeley", difficulty: "Advanced", duration: "4 months" }
     ],
     careerPaths: [
-      "FinTech Developer",
-      "Quantitative Analyst",
-      "Product Manager - Financial Services",
-      "Compliance Technology Specialist",
-      "Blockchain Developer",
-      "Risk Technology Analyst",
-      "FinTech Consultant"
+      { title: "Product Manager", salary: "$90,000 - $150,000", description: "Manage product strategy and development", skills: ["Strategy", "Analytics", "Leadership"] },
+      { title: "Senior Product Manager", salary: "$120,000 - $200,000", description: "Lead complex product initiatives", skills: ["Advanced Strategy", "Team Leadership", "Business Impact"] }
     ]
   },
-  "edtech": {
-    title: "Educational Technology (EdTech)",
-    description: "Transform education through innovative technology solutions",
-    duration: "6-8 months",
-    level: "Intermediate",
-    rating: 4.4,
-    students: "24K+",
-    color: "from-indigo-500 to-blue-600",
-    roadmap: [
-      {
-        phase: "Educational Foundations",
-        duration: "3-4 weeks",
-        topics: [
-          "Learning Theory & Psychology",
-          "Instructional Design",
-          "Educational Assessment",
-          "Curriculum Development",
-          "Accessibility in Education"
-        ]
-      },
-      {
-        phase: "Technology Integration",
-        duration: "6-8 weeks",
-        topics: [
-          "Learning Management Systems",
-          "Interactive Content Creation",
-          "Video & Multimedia Production",
-          "Mobile Learning Applications",
-          "Virtual Reality in Education"
-        ]
-      },
-      {
-        phase: "Data & Analytics",
-        duration: "6-8 weeks",
-        topics: [
-          "Learning Analytics",
-          "Student Performance Tracking",
-          "Adaptive Learning Systems",
-          "Educational Data Mining",
-          "Personalization Algorithms"
-        ]
-      },
-      {
-        phase: "Advanced EdTech",
-        duration: "4-6 weeks",
-        topics: [
-          "AI-Powered Tutoring",
-          "Gamification in Learning",
-          "Blockchain Credentials",
-          "EdTech Product Management",
-          "Scaling Educational Platforms"
-        ]
-      }
-    ],
-    freeResources: [
-      { name: "MIT OpenCourseWare", url: "#", type: "Platform" },
-      { name: "Khan Academy Developer Resources", url: "#", type: "Documentation" },
-      { name: "Google for Education", url: "#", type: "Platform" },
-      { name: "EdX Course Creation", url: "#", type: "Guide" }
-    ],
-    paidResources: [
-      { name: "Educational Technology Specialization", url: "#", type: "Course", platform: "Coursera", price: "$39/month" },
-      { name: "Learning Experience Design", url: "#", type: "Course", platform: "Udemy", price: "$89" }
-    ],
-    certifications: [
-      { name: "Google for Education Certified", provider: "Google", level: "Professional" },
-      { name: "Instructional Design Certificate", provider: "ATD", level: "Professional" },
-      { name: "Learning Analytics Certificate", provider: "EdX", level: "Professional" }
-    ],
-    advancedSkills: [
-      "Adaptive Learning",
-      "Micro-Learning",
-      "Social Learning Platforms",
-      "Educational Gaming",
-      "Virtual Classrooms",
-      "AI Tutoring Systems",
-      "Competency-Based Learning",
-      "Learning Path Optimization"
-    ],
-    careerPaths: [
-      "EdTech Developer",
-      "Learning Experience Designer",
-      "Educational Product Manager",
-      "Instructional Technology Specialist",
-      "Learning Analytics Specialist",
-      "Educational Consultant",
-      "Chief Learning Officer"
-    ]
-  },
-  "healthtech": {
-    title: "Health Technology (HealthTech)",
-    description: "Revolutionize healthcare through digital innovation and medical technology",
-    duration: "8-10 months",
+  "devops-engineering": {
+    title: "DevOps Engineering",
+    description: "Bridge development and operations through automation, CI/CD, and infrastructure management.",
+    duration: "12-16 months",
     level: "Advanced",
+    rating: 4.6,
+    students: 12350,
+    color: "from-violet-500 to-purple-600",
+    advancedSkills: ["CI/CD", "Docker", "Kubernetes", "Terraform", "Jenkins", "Monitoring", "Linux", "Scripting"],
+    roadmap: [
+      {
+        phase: "DevOps Fundamentals",
+        duration: "3-4 months",
+        topics: [
+          "DevOps Culture and Practices",
+          "Linux Administration",
+          "Shell Scripting (Bash)",
+          "Version Control (Git)",
+          "Networking Basics",
+          "System Administration",
+          "Security Fundamentals",
+          "Agile and Lean Practices"
+        ]
+      },
+      {
+        phase: "CI/CD & Automation",
+        duration: "3-4 months",
+        topics: [
+          "Continuous Integration",
+          "Continuous Deployment",
+          "Jenkins Pipeline",
+          "GitHub Actions",
+          "GitLab CI/CD",
+          "Build Automation",
+          "Testing Automation",
+          "Deployment Strategies"
+        ]
+      },
+      {
+        phase: "Containerization",
+        duration: "3-4 months",
+        topics: [
+          "Docker Fundamentals",
+          "Container Orchestration",
+          "Kubernetes Architecture",
+          "Kubernetes Deployments",
+          "Service Mesh",
+          "Container Security",
+          "Docker Registry",
+          "Microservices Architecture"
+        ]
+      },
+      {
+        phase: "Infrastructure & Monitoring",
+        duration: "3-4 months",
+        topics: [
+          "Infrastructure as Code",
+          "Terraform",
+          "Ansible",
+          "Cloud Platforms",
+          "Monitoring and Logging",
+          "Prometheus and Grafana",
+          "Incident Management",
+          "Site Reliability Engineering"
+        ]
+      }
+    ],
+    resources: [
+      {
+        type: "Tools",
+        items: [
+          { name: "Jenkins", url: "#" },
+          { name: "Docker", url: "#" }
+        ]
+      }
+    ],
+    certifications: [
+      { name: "AWS DevOps Engineer", provider: "Amazon", difficulty: "Professional", duration: "4 months" },
+      { name: "Kubernetes Administrator", provider: "CNCF", difficulty: "Advanced", duration: "3 months" }
+    ],
+    careerPaths: [
+      { title: "DevOps Engineer", salary: "$95,000 - $160,000", description: "Automate development and deployment", skills: ["CI/CD", "Docker", "Kubernetes"] },
+      { title: "Site Reliability Engineer", salary: "$110,000 - $180,000", description: "Ensure system reliability and performance", skills: ["SRE", "Monitoring", "Incident Response"] }
+    ]
+  },
+  "software-architecture": {
+    title: "Software Architecture",
+    description: "Design scalable, maintainable software systems and lead technical architecture decisions.",
+    duration: "16-20 months",
+    level: "Expert",
     rating: 4.7,
-    students: "31K+",
-    color: "from-cyan-500 to-blue-500",
+    students: 6850,
+    color: "from-indigo-500 to-blue-700",
+    advancedSkills: ["System Design", "Microservices", "Design Patterns", "Scalability", "Performance", "Security Architecture", "Domain-Driven Design", "API Design"],
     roadmap: [
       {
-        phase: "Healthcare Fundamentals",
-        duration: "4-6 weeks",
+        phase: "Architecture Fundamentals",
+        duration: "4-5 months",
         topics: [
-          "Healthcare Systems Overview",
-          "Medical Terminology",
-          "Healthcare Regulations (HIPAA)",
-          "Clinical Workflows",
-          "Healthcare Quality & Safety"
+          "Software Architecture Principles",
+          "Architectural Patterns",
+          "Design Patterns",
+          "SOLID Principles",
+          "Clean Architecture",
+          "Domain-Driven Design",
+          "Event-Driven Architecture",
+          "API Design Principles"
         ]
       },
       {
-        phase: "Health Informatics",
-        duration: "6-8 weeks",
+        phase: "System Design",
+        duration: "4-5 months",
         topics: [
-          "Electronic Health Records",
-          "Health Information Exchange",
-          "Clinical Decision Support",
-          "Medical Coding & Standards",
-          "Interoperability"
-        ]
-      },
-      {
-        phase: "Digital Health Solutions",
-        duration: "8-10 weeks",
-        topics: [
-          "Telemedicine Platforms",
-          "Mobile Health Apps",
-          "Wearable Device Integration",
-          "Remote Patient Monitoring",
-          "Digital Therapeutics"
-        ]
-      },
-      {
-        phase: "Advanced HealthTech",
-        duration: "6-8 weeks",
-        topics: [
-          "AI in Healthcare",
-          "Medical Imaging Analysis",
-          "Precision Medicine",
-          "Genomics & Bioinformatics",
-          "Healthcare Analytics"
-        ]
-      }
-    ],
-    freeResources: [
-      { name: "Healthcare Information Technology", url: "#", type: "Course" },
-      { name: "FHIR Documentation", url: "#", type: "Documentation" },
-      { name: "CDC Health Data Standards", url: "#", type: "Guide" },
-      { name: "WHO Digital Health", url: "#", type: "Platform" }
-    ],
-    paidResources: [
-      { name: "Health Informatics Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
-      { name: "Digital Health Course", url: "#", type: "Course", platform: "edX", price: "$199" }
-    ],
-    certifications: [
-      { name: "Certified Health Data Analyst", provider: "AHIMA", level: "Professional" },
-      { name: "Health Information Technology", provider: "CompTIA", level: "Professional" },
-      { name: "Epic Certification", provider: "Epic", level: "Specialist" }
-    ],
-    advancedSkills: [
-      "Clinical AI/ML",
-      "Digital Biomarkers",
-      "Virtual Clinical Trials",
-      "Healthcare Blockchain",
-      "Mental Health Tech",
-      "Pharmaceutical Technology",
-      "Medical Device Software",
-      "Population Health Management"
-    ],
-    careerPaths: [
-      "Health Informatics Specialist",
-      "Clinical Data Manager",
-      "Digital Health Product Manager",
-      "Healthcare Software Engineer",
-      "Telemedicine Specialist",
-      "Health Analytics Consultant",
-      "Chief Medical Information Officer"
-    ]
-  },
-  "agtech": {
-    title: "Agricultural Technology (AgTech)",
-    description: "Transform agriculture with precision farming and sustainable technology",
-    duration: "6-8 months",
-    level: "Intermediate",
-    rating: 4.3,
-    students: "15K+",
-    color: "from-green-600 to-lime-500",
-    roadmap: [
-      {
-        phase: "Agricultural Fundamentals",
-        duration: "3-4 weeks",
-        topics: [
-          "Crop Science Basics",
-          "Soil Science & Management",
-          "Plant Biology & Growth",
-          "Sustainable Agriculture",
-          "Agricultural Economics"
-        ]
-      },
-      {
-        phase: "Precision Agriculture",
-        duration: "6-8 weeks",
-        topics: [
-          "GPS & GIS Technology",
-          "Remote Sensing",
-          "Drone Technology",
-          "Sensor Networks",
-          "Variable Rate Technology"
-        ]
-      },
-      {
-        phase: "Data & Analytics",
-        duration: "6-8 weeks",
-        topics: [
-          "Agricultural Data Collection",
-          "Crop Modeling",
-          "Yield Prediction",
-          "Weather Data Integration",
-          "Farm Management Software"
-        ]
-      },
-      {
-        phase: "Advanced AgTech",
-        duration: "4-6 weeks",
-        topics: [
-          "AI in Agriculture",
-          "Robotic Farming",
-          "Vertical Farming",
-          "Blockchain in Supply Chain",
-          "Climate Smart Agriculture"
-        ]
-      }
-    ],
-    freeResources: [
-      { name: "Precision Agriculture Basics", url: "#", type: "Course" },
-      { name: "FAO Digital Agriculture", url: "#", type: "Platform" },
-      { name: "USDA Agricultural Technology", url: "#", type: "Guide" },
-      { name: "Open Agriculture Data", url: "#", type: "Dataset" }
-    ],
-    paidResources: [
-      { name: "Precision Agriculture Specialization", url: "#", type: "Course", platform: "Coursera", price: "$39/month" },
-      { name: "Agricultural Technology Course", url: "#", type: "Course", platform: "Udemy", price: "$79" }
-    ],
-    certifications: [
-      { name: "Certified Precision Agriculture", provider: "American Society of Agronomy", level: "Professional" },
-      { name: "Agricultural Technology Certificate", provider: "University of California", level: "Certificate" },
-      { name: "Sustainable Agriculture Certification", provider: "Rodale Institute", level: "Professional" }
-    ],
-    advancedSkills: [
-      "Autonomous Farming",
-      "Crop Disease Detection",
-      "Smart Irrigation",
-      "Agricultural Robotics",
-      "Livestock Monitoring",
-      "Supply Chain Optimization",
-      "Carbon Credit Technology",
-      "Food Safety Tech"
-    ],
-    careerPaths: [
-      "Agricultural Technology Specialist",
-      "Precision Agriculture Consultant",
-      "Farm Management Software Developer",
-      "Agricultural Data Scientist",
-      "Drone Technology Specialist",
-      "AgTech Product Manager",
-      "Sustainable Agriculture Advisor"
-    ]
-  },
-  "renewable-energy": {
-    title: "Renewable Energy Technology",
-    description: "Drive the clean energy transition with sustainable technology solutions",
-    duration: "7-9 months",
-    level: "Intermediate to Advanced",
-    rating: 4.5,
-    students: "21K+",
-    color: "from-yellow-400 to-green-500",
-    roadmap: [
-      {
-        phase: "Energy Fundamentals",
-        duration: "4-5 weeks",
-        topics: [
-          "Energy Systems Overview",
-          "Physics of Energy Conversion",
-          "Grid Infrastructure",
-          "Energy Storage Basics",
-          "Environmental Impact"
-        ]
-      },
-      {
-        phase: "Renewable Technologies",
-        duration: "6-8 weeks",
-        topics: [
-          "Solar Photovoltaic Systems",
-          "Wind Energy Technology",
-          "Hydroelectric Power",
-          "Geothermal Energy",
-          "Biomass & Bioenergy"
-        ]
-      },
-      {
-        phase: "Smart Grid & Storage",
-        duration: "6-8 weeks",
-        topics: [
-          "Smart Grid Technology",
-          "Battery Storage Systems",
-          "Grid Integration",
-          "Energy Management Systems",
-          "Demand Response"
-        ]
-      },
-      {
-        phase: "Advanced Applications",
-        duration: "5-7 weeks",
-        topics: [
-          "Microgrid Design",
-          "Energy Forecasting",
-          "AI in Energy Systems",
-          "Electric Vehicle Integration",
-          "Green Hydrogen"
-        ]
-      }
-    ],
-    freeResources: [
-      { name: "National Renewable Energy Laboratory", url: "#", type: "Platform" },
-      { name: "International Energy Agency", url: "#", type: "Research" },
-      { name: "Solar Power Engineering", url: "#", type: "Course" },
-      { name: "Wind Energy Handbook", url: "#", type: "Book" }
-    ],
-    paidResources: [
-      { name: "Renewable Energy Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
-      { name: "Solar Energy Engineering", url: "#", type: "Course", platform: "edX", price: "$149" }
-    ],
-    certifications: [
-      { name: "Certified Energy Manager", provider: "Association of Energy Engineers", level: "Professional" },
-      { name: "Solar PV Installer Certification", provider: "NABCEP", level: "Professional" },
-      { name: "Wind Energy Certification", provider: "Global Wind Organization", level: "Professional" }
-    ],
-    advancedSkills: [
-      "Energy System Modeling",
-      "Power Electronics",
-      "Grid Modernization",
-      "Energy Analytics",
-      "Carbon Accounting",
-      "Offshore Wind Technology",
-      "Energy Policy & Economics",
-      "Sustainable Engineering"
-    ],
-    careerPaths: [
-      "Renewable Energy Engineer",
-      "Energy Systems Analyst",
-      "Solar/Wind Project Developer",
-      "Grid Integration Specialist",
-      "Energy Storage Engineer",
-      "Sustainability Consultant",
-      "Clean Energy Product Manager"
-    ]
-  },
-  "space-technology": {
-    title: "Space Technology",
-    description: "Explore the cosmos through aerospace engineering and space systems",
-    duration: "10-12 months",
-    level: "Advanced",
-    rating: 4.8,
-    students: "14K+",
-    color: "from-indigo-600 to-purple-700",
-    roadmap: [
-      {
-        phase: "Aerospace Fundamentals",
-        duration: "5-6 weeks",
-        topics: [
-          "Orbital Mechanics",
-          "Spacecraft Systems",
-          "Propulsion Systems",
-          "Materials Science",
-          "Space Environment"
-        ]
-      },
-      {
-        phase: "Satellite Technology",
-        duration: "8-10 weeks",
-        topics: [
-          "Satellite Design",
-          "Communication Systems",
-          "Earth Observation",
-          "Navigation Systems (GPS)",
-          "Satellite Operations"
-        ]
-      },
-      {
-        phase: "Mission Planning",
-        duration: "8-10 weeks",
-        topics: [
-          "Mission Design",
-          "Launch Systems",
-          "Ground Segment",
-          "Mission Operations",
-          "Systems Engineering"
-        ]
-      },
-      {
-        phase: "Advanced Space Tech",
-        duration: "6-8 weeks",
-        topics: [
-          "CubeSats & SmallSats",
-          "Interplanetary Missions",
-          "Space Exploration",
-          "Commercial Space",
-          "Space Manufacturing"
-        ]
-      }
-    ],
-    freeResources: [
-      { name: "NASA Technical Reports", url: "#", type: "Documentation" },
-      { name: "ESA Educational Resources", url: "#", type: "Platform" },
-      { name: "MIT Aerospace Engineering", url: "#", type: "Course" },
-      { name: "SpaceX Falcon User's Guide", url: "#", type: "Guide" }
-    ],
-    paidResources: [
-      { name: "Introduction to Aerospace Engineering", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
-      { name: "Satellite Technology Course", url: "#", type: "Course", platform: "edX", price: "$199" }
-    ],
-    certifications: [
-      { name: "Systems Engineering Professional", provider: "INCOSE", level: "Professional" },
-      { name: "Project Management Professional", provider: "PMI", level: "Professional" },
-      { name: "Aerospace Engineering Certificate", provider: "MIT", level: "Certificate" }
-    ],
-    advancedSkills: [
-      "Spacecraft Autonomy",
-      "Deep Space Communication",
-      "In-Orbit Servicing",
-      "Space Debris Mitigation",
-      "Planetary Protection",
-      "Space Resource Utilization",
-      "Reusable Launch Systems",
-      "Space-based Solar Power"
-    ],
-    careerPaths: [
-      "Aerospace Engineer",
-      "Satellite Systems Engineer",
-      "Mission Operations Engineer",
-      "Spacecraft Designer",
-      "Launch Vehicle Engineer",
-      "Space Mission Planner",
-      "Space Technology Consultant"
-    ]
-  },
-  "computer-graphics": {
-    title: "Computer Graphics & Animation",
-    description: "Create stunning visual effects and immersive digital experiences",
-    duration: "7-9 months",
-    level: "Intermediate to Advanced",
-    rating: 4.6,
-    students: "38K+",
-    color: "from-pink-500 to-violet-500",
-    roadmap: [
-      {
-        phase: "Graphics Fundamentals",
-        duration: "4-5 weeks",
-        topics: [
-          "Linear Algebra for Graphics",
-          "3D Mathematics",
-          "Color Theory",
-          "Digital Image Processing",
-          "Computer Vision Basics"
-        ]
-      },
-      {
-        phase: "3D Modeling & Animation",
-        duration: "6-8 weeks",
-        topics: [
-          "3D Modeling Techniques",
-          "Character Rigging",
-          "Animation Principles",
-          "Lighting & Shading",
-          "Texturing & Materials"
-        ]
-      },
-      {
-        phase: "Rendering & Effects",
-        duration: "8-10 weeks",
-        topics: [
-          "Ray Tracing",
-          "Rasterization",
-          "Particle Systems",
-          "Fluid Simulation",
-          "Visual Effects (VFX)"
-        ]
-      },
-      {
-        phase: "Real-time Graphics",
-        duration: "6-8 weeks",
-        topics: [
-          "Game Engine Graphics",
-          "Shader Programming",
-          "Performance Optimization",
-          "Virtual Reality Graphics",
-          "Augmented Reality"
-        ]
-      }
-    ],
-    freeResources: [
-      { name: "Blender Tutorials", url: "#", type: "Tutorial" },
-      { name: "OpenGL Programming Guide", url: "#", type: "Documentation" },
-      { name: "Computer Graphics Course", url: "#", type: "Course" },
-      { name: "Pixar in a Box", url: "#", type: "Interactive" }
-    ],
-    paidResources: [
-      { name: "3D Animation Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
-      { name: "Maya Complete Course", url: "#", type: "Course", platform: "Udemy", price: "$149" }
-    ],
-    certifications: [
-      { name: "Autodesk Maya Certified", provider: "Autodesk", level: "Professional" },
-      { name: "Adobe After Effects Certified", provider: "Adobe", level: "Expert" },
-      { name: "Unity 3D Artist Certification", provider: "Unity", level: "Professional" }
-    ],
-    advancedSkills: [
-      "Procedural Generation",
-      "Motion Capture",
-      "Photorealistic Rendering",
-      "Real-time Ray Tracing",
-      "Volumetric Rendering",
-      "Machine Learning in Graphics",
-      "Virtual Production",
-      "GPU Programming"
-    ],
-    careerPaths: [
-      "3D Artist",
-      "Technical Artist",
-      "VFX Supervisor",
-      "Game Graphics Programmer",
-      "Animation Director",
-      "Graphics Software Engineer",
-      "Creative Technology Director"
-    ]
-  },
-  "computational-biology": {
-    title: "Computational Biology & Bioinformatics",
-    description: "Apply computational methods to solve complex biological problems",
-    duration: "9-12 months",
-    level: "Advanced",
-    rating: 4.5,
-    students: "16K+",
-    color: "from-teal-400 to-green-600",
-    roadmap: [
-      {
-        phase: "Biology Fundamentals",
-        duration: "4-6 weeks",
-        topics: [
-          "Molecular Biology",
-          "Genetics & Genomics",
-          "Protein Structure",
-          "Cell Biology",
-          "Evolution & Phylogenetics"
-        ]
-      },
-      {
-        phase: "Computational Methods",
-        duration: "6-8 weeks",
-        topics: [
-          "Python for Bioinformatics",
-          "R for Statistical Analysis",
-          "Sequence Analysis",
+          "Scalability Patterns",
+          "Load Balancing",
           "Database Design",
-          "Algorithm Development"
+          "Caching Strategies",
+          "Message Queues",
+          "Microservices Architecture",
+          "Service Discovery",
+          "Circuit Breaker Pattern"
         ]
       },
       {
-        phase: "Genomics & Proteomics",
-        duration: "8-10 weeks",
+        phase: "Advanced Architecture",
+        duration: "4-5 months",
         topics: [
-          "Next-Generation Sequencing",
-          "Genome Assembly",
-          "Variant Calling",
-          "Protein Structure Prediction",
-          "Molecular Dynamics"
+          "Distributed Systems",
+          "CAP Theorem",
+          "Eventual Consistency",
+          "Saga Pattern",
+          "CQRS and Event Sourcing",
+          "Security Architecture",
+          "Performance Optimization",
+          "Monitoring and Observability"
         ]
       },
       {
-        phase: "Advanced Applications",
-        duration: "6-8 weeks",
+        phase: "Architecture Leadership",
+        duration: "4-5 months",
         topics: [
-          "Machine Learning in Biology",
-          "Systems Biology",
-          "Drug Discovery",
-          "Personalized Medicine",
-          "Synthetic Biology"
+          "Architecture Decision Records",
+          "Technical Leadership",
+          "Architecture Reviews",
+          "Technology Strategy",
+          "Risk Assessment",
+          "Legacy System Modernization",
+          "Team Architecture",
+          "Architecture Portfolio"
         ]
       }
     ],
-    freeResources: [
-      { name: "Bioinformatics Algorithms", url: "#", type: "Course" },
-      { name: "NCBI Resources", url: "#", type: "Database" },
-      { name: "BioPython Tutorial", url: "#", type: "Documentation" },
-      { name: "Rosalind Problems", url: "#", type: "Practice" }
-    ],
-    paidResources: [
-      { name: "Bioinformatics Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
-      { name: "Computational Biology Course", url: "#", type: "Course", platform: "edX", price: "$149" }
-    ],
-    certifications: [
-      { name: "Certified Bioinformatics Professional", provider: "ISCB", level: "Professional" },
-      { name: "Genomics Certificate", provider: "Johns Hopkins", level: "Certificate" },
-      { name: "Computational Biology Certificate", provider: "MIT", level: "Professional" }
-    ],
-    advancedSkills: [
-      "Single-cell Analysis",
-      "Metagenomics",
-      "Structural Bioinformatics",
-      "Network Biology",
-      "Pharmacogenomics",
-      "Epigenomics",
-      "Clinical Bioinformatics",
-      "AI Drug Discovery"
-    ],
-    careerPaths: [
-      "Bioinformatics Scientist",
-      "Computational Biologist",
-      "Genomics Data Analyst",
-      "Research Scientist",
-      "Biotech Software Engineer",
-      "Clinical Bioinformatician",
-      "Pharmaceutical Researcher"
-    ]
-  },
-  "environmental-technology": {
-    title: "Environmental Technology",
-    description: "Develop solutions for environmental challenges and sustainability",
-    duration: "6-8 months",
-    level: "Intermediate",
-    rating: 4.4,
-    students: "19K+",
-    color: "from-green-500 to-blue-400",
-    roadmap: [
+    resources: [
       {
-        phase: "Environmental Science",
-        duration: "3-4 weeks",
-        topics: [
-          "Environmental Systems",
-          "Pollution & Contamination",
-          "Climate Science",
-          "Ecology & Biodiversity",
-          "Environmental Regulations"
-        ]
-      },
-      {
-        phase: "Monitoring & Assessment",
-        duration: "6-7 weeks",
-        topics: [
-          "Environmental Sensors",
-          "Remote Sensing",
-          "GIS Applications",
-          "Air Quality Monitoring",
-          "Water Quality Assessment"
-        ]
-      },
-      {
-        phase: "Treatment Technologies",
-        duration: "6-8 weeks",
-        topics: [
-          "Water Treatment Systems",
-          "Waste Management",
-          "Soil Remediation",
-          "Emission Control",
-          "Renewable Resource Recovery"
-        ]
-      },
-      {
-        phase: "Advanced Solutions",
-        duration: "4-6 weeks",
-        topics: [
-          "Green Technology",
-          "Circular Economy",
-          "Carbon Capture",
-          "Environmental Modeling",
-          "Sustainability Metrics"
+        type: "Books",
+        items: [
+          { name: "Clean Architecture", url: "#" },
+          { name: "Building Microservices", url: "#" }
         ]
       }
     ],
-    freeResources: [
-      { name: "EPA Environmental Technology", url: "#", type: "Platform" },
-      { name: "Environmental Engineering Course", url: "#", type: "Course" },
-      { name: "NASA Earth Data", url: "#", type: "Dataset" },
-      { name: "Green Technology Guide", url: "#", type: "Guide" }
-    ],
-    paidResources: [
-      { name: "Environmental Engineering Specialization", url: "#", type: "Course", platform: "Coursera", price: "$49/month" },
-      { name: "Sustainable Technology Course", url: "#", type: "Course", platform: "edX", price: "$99" }
-    ],
     certifications: [
-      { name: "Environmental Engineer", provider: "NCEES", level: "Professional" },
-      { name: "Certified Environmental Professional", provider: "NAEP", level: "Professional" },
-      { name: "Sustainability Professional", provider: "ISSP", level: "Professional" }
-    ],
-    advancedSkills: [
-      "Life Cycle Assessment",
-      "Environmental Impact Assessment",
-      "Green Building Technology",
-      "Ecosystem Restoration",
-      "Environmental Biotechnology",
-      "Pollution Prevention",
-      "Climate Adaptation",
-      "Environmental Data Analytics"
+      { name: "AWS Solutions Architect Professional", provider: "Amazon", difficulty: "Expert", duration: "6 months" },
+      { name: "TOGAF Certification", provider: "The Open Group", difficulty: "Advanced", duration: "4 months" }
     ],
     careerPaths: [
-      "Environmental Engineer",
-      "Sustainability Consultant",
-      "Environmental Data Scientist",
-      "Green Technology Specialist",
-      "Environmental Compliance Manager",
-      "Climate Change Analyst",
-      "Environmental Project Manager"
+      { title: "Software Architect", salary: "$130,000 - $220,000", description: "Design software architecture", skills: ["System Design", "Technical Leadership", "Architecture Patterns"] },
+      { title: "Principal Engineer", salary: "$150,000 - $250,000", description: "Lead technical strategy", skills: ["Technical Strategy", "Mentoring", "Innovation"] }
     ]
   }
 };
