@@ -18,7 +18,15 @@ const CareerTab = ({ course }: CareerTabProps) => {
               <div className="w-12 h-12 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Users className="h-6 w-6 text-white" />
               </div>
-              <h3 className="font-semibold text-gray-900">{career}</h3>
+              <h3 className="font-semibold text-gray-900">
+                {typeof career === 'string' ? career : career.title}
+              </h3>
+              {typeof career === 'object' && (
+                <>
+                  <p className="text-sm text-green-600 font-medium mt-2">{career.salary}</p>
+                  <p className="text-sm text-gray-600 mt-2">{career.description}</p>
+                </>
+              )}
             </CardContent>
           </Card>
         ))}
