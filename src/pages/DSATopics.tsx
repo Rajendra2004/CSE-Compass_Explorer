@@ -1,143 +1,114 @@
 
-import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { ArrowLeft, Target, BookOpen } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import DSATopicCard from "@/components/dsa/DSATopicCard";
-import { dsaService, DSATopic } from "@/services/dsaService";
-import { useAuth } from "@/contexts/AuthContext";
+import React from "react";
+import { Helmet } from "react-helmet-async";
+import { BookOpen, Target, Award } from "lucide-react";
+import DSATopicGrid from "@/components/dsa/DSATopicGrid";
+import { useDSATopics } from "@/hooks/useDSATopics";
 
 const DSATopics = () => {
-  const { user } = useAuth();
-  const [topics, setTopics] = useState<DSATopic[]>([]);
-  const [stats, setStats] = useState({
-    totalSolved: 0,
-    easySolved: 0,
-    mediumSolved: 0,
-    hardSolved: 0,
-  });
-  const [isLoading, setIsLoading] = useState(true);
+  const { data: topics, isLoading, error } = useDSATopics();
 
-  useEffect(() => {
-    loadTopicsAndStats();
-  }, [user]);
+  console.log('DSATopics page - topics:', topics?.length, 'loading:', isLoading, 'error:', error);
 
-  const loadTopicsAndStats = async () => {
-    try {
-      const [topicsData, statsData] = await Promise.all([
-        dsaService.getTopics(),
-        user ? dsaService.getUserDSAStats() : Promise.resolve({
-          totalSolved: 0,
-          easySolved: 0,
-          mediumSolved: 0,
-          hardSolved: 0,
-        })
-      ]);
-      
-      setTopics(topicsData);
-      setStats(statsData);
-    } catch (error) {
-      console.error('Error loading DSA data:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
-  if (isLoading) {
+  if (error) {
+    console.error('Error in DSATopics:', error);
     return (
-      <div className="min-h-screen py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading DSA topics...</p>
-          </div>
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <h2 className="text-2xl font-bold text-gray-900 mb-2">Error Loading Topics</h2>
+          <p className="text-gray-600">Please try refreshing the page.</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen py-8">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Back Button */}
-        <Link to="/" className="inline-flex items-center text-blue-600 hover:text-blue-700 mb-6">
-          <ArrowLeft className="h-4 w-4 mr-2" />
-          Back to Home
-        </Link>
-
-        {/* Header */}
-        <div className="text-center mb-12">
-          <h1 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            Data Structures & <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Algorithms</span>
-          </h1>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Master computer science fundamentals with our comprehensive DSA curriculum. Practice problems, track progress, and ace your interviews.
-          </p>
-        </div>
-
-        {/* Stats Cards */}
-        {user && (
-          <div className="grid md:grid-cols-4 gap-6 mb-12">
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Total Solved</CardTitle>
-                <Target className="h-4 w-4 text-blue-500" />
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold">{stats.totalSolved}</div>
-                <p className="text-xs text-muted-foreground">Problems completed</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Easy</CardTitle>
-                <div className="w-3 h-3 bg-green-500 rounded-full"></div>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-green-600">{stats.easySolved}</div>
-                <p className="text-xs text-muted-foreground">Easy problems</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Medium</CardTitle>
-                <div className="w-3 h-3 bg-yellow-500 rounded-full"></div>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-yellow-600">{stats.mediumSolved}</div>
-                <p className="text-xs text-muted-foreground">Medium problems</p>
-              </CardContent>
-            </Card>
-
-            <Card>
-              <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                <CardTitle className="text-sm font-medium">Hard</CardTitle>
-                <div className="w-3 h-3 bg-red-500 rounded-full"></div>
-              </CardHeader>
-              <CardContent>
-                <div className="text-2xl font-bold text-red-600">{stats.hardSolved}</div>
-                <p className="text-xs text-muted-foreground">Hard problems</p>
-              </CardContent>
-            </Card>
+    <>
+      <Helmet>
+        <title>DSA Topics - CSE Compass</title>
+        <meta name="description" content="Explore comprehensive Data Structures and Algorithms topics with curated problems and solutions." />
+      </Helmet>
+      
+      <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
+        <div className="container mx-auto px-4 py-8">
+          {/* Header Section */}
+          <div className="text-center mb-12">
+            <div className="flex justify-center mb-6">
+              <div className="bg-gradient-to-r from-blue-600 to-purple-600 p-4 rounded-full">
+                <BookOpen className="h-12 w-12 text-white" />
+              </div>
+            </div>
+            
+            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent mb-4">
+              DSA Topics
+            </h1>
+            
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed mb-8">
+              Master Data Structures and Algorithms with our comprehensive collection of topics. 
+              Each topic includes carefully curated problems with detailed solutions and explanations.
+            </p>
+            
+            {/* Stats */}
+            <div className="flex flex-wrap justify-center gap-8 mb-12">
+              <div className="flex items-center gap-3 bg-white/70 backdrop-blur-sm rounded-full px-6 py-3 shadow-sm">
+                <Target className="h-6 w-6 text-blue-600" />
+                <div className="text-left">
+                  <p className="font-semibold text-gray-900">{topics?.length || 20}</p>
+                  <p className="text-sm text-gray-600">Topics</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center gap-3 bg-white/70 backdrop-blur-sm rounded-full px-6 py-3 shadow-sm">
+                <BookOpen className="h-6 w-6 text-green-600" />
+                <div className="text-left">
+                  <p className="font-semibold text-gray-900">300+</p>
+                  <p className="text-sm text-gray-600">Problems</p>
+                </div>
+              </div>
+              
+              <div className="flex items-center gap-3 bg-white/70 backdrop-blur-sm rounded-full px-6 py-3 shadow-sm">
+                <Award className="h-6 w-6 text-purple-600" />
+                <div className="text-left">
+                  <p className="font-semibold text-gray-900">All Levels</p>
+                  <p className="text-sm text-gray-600">Difficulty</p>
+                </div>
+              </div>
+            </div>
           </div>
-        )}
 
-        {/* Topics Grid */}
-        <div className="mb-8">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-            <BookOpen className="h-6 w-6 mr-2" />
-            DSA Topics
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {topics.map((topic) => (
-              <DSATopicCard key={topic.id} topic={topic} />
-            ))}
+          {/* Topics Grid */}
+          <div className="max-w-7xl mx-auto">
+            <DSATopicGrid topics={topics || []} isLoading={isLoading} />
           </div>
+
+          {/* Learning Path Info */}
+          {!isLoading && topics && topics.length > 0 && (
+            <div className="mt-16 bg-white/70 backdrop-blur-sm rounded-2xl p-8 shadow-lg">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4 text-center">
+                🚀 Your Learning Journey
+              </h2>
+              <div className="grid md:grid-cols-3 gap-6 text-center">
+                <div className="space-y-2">
+                  <div className="text-3xl">📚</div>
+                  <h3 className="font-semibold text-gray-900">Start with Basics</h3>
+                  <p className="text-sm text-gray-600">Begin with Arrays, Strings, and Linked Lists</p>
+                </div>
+                <div className="space-y-2">
+                  <div className="text-3xl">🧠</div>
+                  <h3 className="font-semibold text-gray-900">Build Understanding</h3>
+                  <p className="text-sm text-gray-600">Progress through Trees, Graphs, and Algorithms</p>
+                </div>
+                <div className="space-y-2">
+                  <div className="text-3xl">💪</div>
+                  <h3 className="font-semibold text-gray-900">Master Advanced</h3>
+                  <p className="text-sm text-gray-600">Tackle Dynamic Programming and Complex Problems</p>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
-    </div>
+    </>
   );
 };
 
