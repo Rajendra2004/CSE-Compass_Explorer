@@ -1,13 +1,13 @@
 
 import React, { useState, useEffect } from "react";
 import { useParams, Link } from "react-router-dom";
-import { ArrowLeft, Target } from "lucide-react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import DSAQuestionCard from "@/components/dsa/DSAQuestionCard";
+import { ArrowLeft } from "lucide-react";
 import { dsaService, DSATopic, DSAQuestion, UserQuestionProgress } from "@/services/dsaService";
 import { useAuth } from "@/contexts/AuthContext";
+import DSATopicHeader from "@/components/dsa/DSATopicHeader";
+import DSATopicProgress from "@/components/dsa/DSATopicProgress";
+import DSAQuestionsByDifficulty from "@/components/dsa/DSAQuestionsByDifficulty";
+import DSATopicLoading from "@/components/dsa/DSATopicLoading";
 
 const DSATopicDetail = () => {
   const { topicId } = useParams<{ topicId: string }>();
@@ -61,16 +61,7 @@ const DSATopicDetail = () => {
   };
 
   if (isLoading) {
-    return (
-      <div className="min-h-screen py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading topic details...</p>
-          </div>
-        </div>
-      </div>
-    );
+    return <DSATopicLoading />;
   }
 
   if (!topic) {
@@ -88,24 +79,6 @@ const DSATopicDetail = () => {
     );
   }
 
-  const getDifficultyColor = (difficulty: string) => {
-    switch (difficulty) {
-      case 'Easy': return 'bg-green-100 text-green-800';
-      case 'Medium': return 'bg-yellow-100 text-yellow-800';
-      case 'Hard': return 'bg-red-100 text-red-800';
-      default: return 'bg-gray-100 text-gray-800';
-    }
-  };
-
-  const completedQuestions = Array.from(progress.values()).filter(
-    p => p.status === 'solved' || p.status === 'mastered'
-  ).length;
-  const progressPercentage = questions.length > 0 ? (completedQuestions / questions.length) * 100 : 0;
-
-  const easyQuestions = questions.filter(q => q.difficulty === 'Easy');
-  const mediumQuestions = questions.filter(q => q.difficulty === 'Medium');
-  const hardQuestions = questions.filter(q => q.difficulty === 'Hard');
-
   return (
     <div className="min-h-screen py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -116,128 +89,19 @@ const DSATopicDetail = () => {
         </Link>
 
         {/* Topic Header */}
-        <div className="mb-8">
-          <div className="flex items-center space-x-4 mb-4">
-            <h1 className="text-3xl font-bold text-gray-900">{topic.title}</h1>
-            <Badge className={getDifficultyColor(topic.difficulty)}>
-              {topic.difficulty}
-            </Badge>
-          </div>
-          <p className="text-lg text-gray-600 mb-6">{topic.description}</p>
+        <DSATopicHeader topic={topic} />
 
-          {/* Progress Summary */}
-          {user && (
-            <Card className="mb-8">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Target className="h-5 w-5 mr-2" />
-                  Your Progress
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  <div className="flex justify-between text-sm">
-                    <span>Questions Completed</span>
-                    <span className="font-medium">{completedQuestions}/{questions.length}</span>
-                  </div>
-                  <Progress value={progressPercentage} className="h-3" />
-                  <div className="grid grid-cols-3 gap-4 text-center">
-                    <div>
-                      <div className="text-2xl font-bold text-green-600">
-                        {Array.from(progress.values()).filter(p => 
-                          (p.status === 'solved' || p.status === 'mastered') && 
-                          questions.find(q => q.id === p.question_id)?.difficulty === 'Easy'
-                        ).length}
-                      </div>
-                      <div className="text-sm text-gray-600">Easy</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-yellow-600">
-                        {Array.from(progress.values()).filter(p => 
-                          (p.status === 'solved' || p.status === 'mastered') && 
-                          questions.find(q => q.id === p.question_id)?.difficulty === 'Medium'
-                        ).length}
-                      </div>
-                      <div className="text-sm text-gray-600">Medium</div>
-                    </div>
-                    <div>
-                      <div className="text-2xl font-bold text-red-600">
-                        {Array.from(progress.values()).filter(p => 
-                          (p.status === 'solved' || p.status === 'mastered') && 
-                          questions.find(q => q.id === p.question_id)?.difficulty === 'Hard'
-                        ).length}
-                      </div>
-                      <div className="text-sm text-gray-600">Hard</div>
-                    </div>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          )}
-        </div>
+        {/* Progress Summary */}
+        {user && (
+          <DSATopicProgress questions={questions} progress={progress} />
+        )}
 
         {/* Questions by Difficulty */}
-        <div className="space-y-8">
-          {/* Easy Questions */}
-          {easyQuestions.length > 0 && (
-            <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center">
-                <div className="w-3 h-3 bg-green-500 rounded-full mr-2"></div>
-                Easy Problems ({easyQuestions.length})
-              </h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {easyQuestions.map((question) => (
-                  <DSAQuestionCard 
-                    key={question.id} 
-                    question={question}
-                    progress={progress.get(question.id)}
-                    onProgressUpdate={handleProgressUpdate}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Medium Questions */}
-          {mediumQuestions.length > 0 && (
-            <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center">
-                <div className="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
-                Medium Problems ({mediumQuestions.length})
-              </h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {mediumQuestions.map((question) => (
-                  <DSAQuestionCard 
-                    key={question.id} 
-                    question={question}
-                    progress={progress.get(question.id)}
-                    onProgressUpdate={handleProgressUpdate}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-
-          {/* Hard Questions */}
-          {hardQuestions.length > 0 && (
-            <div>
-              <h2 className="text-xl font-semibold text-gray-900 mb-4 flex items-center">
-                <div className="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
-                Hard Problems ({hardQuestions.length})
-              </h2>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {hardQuestions.map((question) => (
-                  <DSAQuestionCard 
-                    key={question.id} 
-                    question={question}
-                    progress={progress.get(question.id)}
-                    onProgressUpdate={handleProgressUpdate}
-                  />
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
+        <DSAQuestionsByDifficulty
+          questions={questions}
+          progress={progress}
+          onProgressUpdate={handleProgressUpdate}
+        />
       </div>
     </div>
   );
