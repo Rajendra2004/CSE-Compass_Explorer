@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
@@ -66,7 +65,7 @@ const DSAQuestionManager = () => {
     try {
       const { data, error } = await supabase
         .from('dsa_topics')
-        .select('id, title')
+        .select('*')
         .order('title', { ascending: true });
 
       if (error) throw error;
