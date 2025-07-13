@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { useAuth } from "@/contexts/AuthContext";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Shield } from "lucide-react";
 import AuthHeader from "@/components/auth/AuthHeader";
 import AuthForm from "@/components/auth/AuthForm";
 import AuthToggle from "@/components/auth/AuthToggle";
@@ -41,6 +41,17 @@ const Auth = () => {
           <CardContent>
             <AuthForm isLogin={isLogin} onToggleMode={handleToggleMode} />
             <AuthToggle isLogin={isLogin} onToggle={handleToggleMode} />
+            
+            {/* Admin Login Link */}
+            <div className="mt-6 pt-4 border-t border-gray-200">
+              <Link 
+                to="/admin" 
+                className="flex items-center justify-center space-x-2 text-sm text-gray-600 hover:text-blue-600 transition-colors"
+              >
+                <Shield className="h-4 w-4" />
+                <span>Admin Login</span>
+              </Link>
+            </div>
           </CardContent>
         </Card>
       </div>
