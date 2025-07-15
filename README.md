@@ -1,73 +1,141 @@
-# Welcome to your Lovable project
 
-## Project info
+# Learning Platform
 
-**URL**: https://lovable.dev/projects/2b6769a5-5b43-4144-a094-446a9ca5e2c4
+A comprehensive learning platform built with React, TypeScript, and Supabase featuring courses, DSA practice, and admin management.
 
-## How can I edit this code?
+## Features
 
-There are several ways of editing your application.
+### For Students
+- 📚 **Course Catalog**: Browse and select from various programming courses
+- 🧠 **DSA Practice**: Comprehensive Data Structures and Algorithms practice with:
+  - Topic-based organization
+  - Difficulty levels (Easy, Medium, Hard)
+  - Progress tracking
+  - Company tags and hints
+- 📊 **Progress Tracking**: Monitor your learning journey and streaks
+- 👤 **User Dashboard**: Personalized learning experience
 
-**Use Lovable**
+### For Administrators
+- 👥 **User Management**: View and manage user roles
+- 📝 **Course Management**: Create and edit courses and resources
+- 🎯 **DSA Content Management**: Add and manage DSA topics and questions
+- 📈 **Analytics**: View platform usage and user engagement
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/2b6769a5-5b43-4144-a094-446a9ca5e2c4) and start prompting.
+## Technology Stack
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Frontend**: React 18 + TypeScript + Vite
+- **Styling**: Tailwind CSS with shadcn/ui components
+- **Backend**: Supabase (PostgreSQL + Authentication + Real-time)
+- **State Management**: TanStack Query for server state
+- **Routing**: React Router v6
 
-**Use your preferred IDE**
+## Quick Start
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+### Prerequisites
+- Node.js 18+ 
+- A Supabase account and project
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+### Installation
 
-Follow these steps:
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd learning-platform
+   ```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+3. **Set up Supabase**
+   - Create a new Supabase project
+   - The database schema will be automatically applied
+   - Update the Supabase configuration in `src/integrations/supabase/client.ts` if needed
 
-# Step 3: Install the necessary dependencies.
-npm i
+4. **Run the development server**
+   ```bash
+   npm run dev
+   ```
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+5. **Access the application**
+   - Main app: `http://localhost:5173`
+   - Admin panel: `http://localhost:5173/admin`
+
+## Database Schema
+
+The application uses the following main tables:
+- `profiles` - User profile information
+- `user_roles` - Role-based access control
+- `courses` - Course catalog
+- `course_resources` - Learning resources for courses
+- `dsa_topics` - DSA topic organization
+- `dsa_questions` - DSA practice questions
+- `user_question_progress` - User progress tracking
+- `user_streaks` - Learning streak tracking
+
+## Authentication & Authorization
+
+- **Authentication**: Handled by Supabase Auth
+- **Authorization**: Role-based with `admin` and `user` roles
+- **Security**: Row Level Security (RLS) policies protect all data
+
+## Admin Setup
+
+To create an admin user:
+
+1. Sign up for a regular account first
+2. Run this SQL in your Supabase SQL editor:
+   ```sql
+   INSERT INTO public.user_roles (user_id, role)
+   VALUES (
+     (SELECT id FROM auth.users WHERE email = 'your-email@example.com'),
+     'admin'
+   );
+   ```
+
+## Development
+
+### Project Structure
+```
+src/
+├── components/         # Reusable UI components
+│   ├── admin/         # Admin panel components
+│   ├── auth/          # Authentication components
+│   ├── course/        # Course-related components
+│   ├── dsa/           # DSA components
+│   └── ui/            # shadcn/ui components
+├── contexts/          # React contexts
+├── hooks/             # Custom React hooks
+├── integrations/      # External service integrations
+├── pages/             # Route components
+└── services/          # Business logic services
 ```
 
-**Edit a file directly in GitHub**
+### Available Scripts
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run lint` - Run ESLint
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## Deployment
 
-**Use GitHub Codespaces**
+See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed deployment instructions.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+### Environment Configuration
 
-## What technologies are used for this project?
+Update Supabase Authentication settings:
+- Site URL: Your production domain
+- Redirect URLs: Add your production URLs
 
-This project is built with:
+## Contributing
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test thoroughly
+5. Submit a pull request
 
-## How can I deploy this project?
+## License
 
-Simply open [Lovable](https://lovable.dev/projects/2b6769a5-5b43-4144-a094-446a9ca5e2c4) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+This project is licensed under the MIT License.
