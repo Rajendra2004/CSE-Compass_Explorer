@@ -20,18 +20,30 @@ const AdminLogin = () => {
     e.preventDefault();
     setIsLoading(true);
 
+    // Normalize email to lowercase and trim whitespace
+    const normalizedEmail = email.toLowerCase().trim();
+
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
-        email,
+        email: normalizedEmail,
         password,
       });
 
       if (error) {
-        toast({
-          title: "Login Failed",
-          description: error.message,
-          variant: "destructive",
-        });
+        console.error('Admin login error:', error);
+        if (error.message.includes('Invalid login credentials') || error.message.includes('invalid_credentials')) {
+          toast({
+            title: "Login Failed",
+            description: "Invalid email or password. Please check your credentials.",
+            variant: "destructive",
+          });
+        } else {
+          toast({
+            title: "Login Failed",
+            description: error.message,
+            variant: "destructive",
+          });
+        }
         return;
       }
 
@@ -45,10 +57,11 @@ const AdminLogin = () => {
           .single();
 
         if (roleError || !roleData) {
+          console.error('Admin role check error:', roleError);
           await supabase.auth.signOut();
           toast({
             title: "Access Denied",
-            description: "You don't have admin privileges.",
+            description: "You don't have admin privileges. Please contact an administrator.",
             variant: "destructive",
           });
           return;
@@ -58,11 +71,13 @@ const AdminLogin = () => {
           title: "Login Successful",
           description: "Welcome to the admin panel!",
         });
+        // Navigation will happen automatically via the Admin component
       }
     } catch (error) {
+      console.error('Unexpected admin login error:', error);
       toast({
         title: "Error",
-        description: "An unexpected error occurred.",
+        description: "An unexpected error occurred. Please try again.",
         variant: "destructive",
       });
     } finally {

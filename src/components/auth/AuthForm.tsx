@@ -23,7 +23,7 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
     e.preventDefault();
     setIsLoading(true);
 
-    // Normalize email to lowercase to match Supabase's behavior
+    // Normalize email to lowercase and trim whitespace
     const normalizedEmail = email.toLowerCase().trim();
 
     try {
@@ -34,10 +34,17 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
         });
 
         if (error) {
-          if (error.message.includes('Invalid login credentials')) {
+          console.error('Login error:', error);
+          if (error.message.includes('Invalid login credentials') || error.message.includes('invalid_credentials')) {
             toast({
               title: "Login failed",
               description: "Invalid email or password. Please check your credentials and try again.",
+              variant: "destructive",
+            });
+          } else if (error.message.includes('Email not confirmed')) {
+            toast({
+              title: "Email not confirmed",
+              description: "Please check your email and click the confirmation link.",
               variant: "destructive",
             });
           } else {
@@ -47,7 +54,7 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
               variant: "destructive",
             });
           }
-        } else {
+        } else if (data.user) {
           toast({
             title: "Welcome back!",
             description: "You have successfully logged in.",
@@ -66,14 +73,21 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
         });
 
         if (error) {
+          console.error('Signup error:', error);
           // Handle specific signup errors
-          if (error.message.includes('User already registered')) {
+          if (error.message.includes('User already registered') || error.message.includes('already_registered')) {
             toast({
               title: "Account exists",
               description: "An account with this email already exists. Please sign in instead.",
               variant: "destructive",
             });
             onToggleMode(); // Switch to login mode
+          } else if (error.message.includes('Password should be at least')) {
+            toast({
+              title: "Weak password",
+              description: "Password should be at least 6 characters long.",
+              variant: "destructive",
+            });
           } else {
             toast({
               title: "Signup failed",
@@ -81,7 +95,7 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
               variant: "destructive",
             });
           }
-        } else {
+        } else if (data.user) {
           toast({
             title: "Account created!",
             description: "Your account has been created and you're now signed in.",
