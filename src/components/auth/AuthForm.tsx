@@ -38,7 +38,7 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
           if (error.message.includes('Invalid login credentials') || error.message.includes('invalid_credentials')) {
             toast({
               title: "Login failed",
-              description: "Invalid email or password. Please check your credentials and try again.",
+              description: "Invalid email or password. If you just signed up, please check your email and confirm your account first.",
               variant: "destructive",
             });
           } else if (error.message.includes('Email not confirmed')) {
@@ -96,10 +96,18 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
             });
           }
         } else if (data.user) {
-          toast({
-            title: "Account created!",
-            description: "Your account has been created and you're now signed in.",
-          });
+          // Check if the user was actually created or if they already existed
+          if (data.user.email_confirmed_at === null) {
+            toast({
+              title: "Check your email",
+              description: "We've sent you a confirmation link. Please check your email to activate your account.",
+            });
+          } else {
+            toast({
+              title: "Account created!",
+              description: "Your account has been created and you're now signed in.",
+            });
+          }
         }
       }
     } catch (error) {
