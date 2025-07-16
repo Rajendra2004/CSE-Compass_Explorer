@@ -23,10 +23,13 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
     e.preventDefault();
     setIsLoading(true);
 
+    // Normalize email to lowercase to match Supabase's behavior
+    const normalizedEmail = email.toLowerCase().trim();
+
     try {
       if (isLogin) {
         const { data, error } = await supabase.auth.signInWithPassword({
-          email,
+          email: normalizedEmail,
           password,
         });
 
@@ -53,7 +56,7 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
         }
       } else {
         const { data, error } = await supabase.auth.signUp({
-          email,
+          email: normalizedEmail,
           password,
           options: {
             data: {
