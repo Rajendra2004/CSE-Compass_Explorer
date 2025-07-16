@@ -6,17 +6,14 @@ const useEmailConfirmation = () => {
   const { toast } = useToast();
 
   useEffect(() => {
-    // Check if this is an email confirmation redirect
+    // Since email confirmation is disabled, we only need to handle any potential
+    // leftover confirmation tokens in the URL and clear them
     const hashParams = new URLSearchParams(window.location.hash.substring(1));
     const accessToken = hashParams.get('access_token');
     const type = hashParams.get('type');
     
     if (type === 'signup' && accessToken) {
-      toast({
-        title: "Email confirmed!",
-        description: "Your email has been confirmed. You can now sign in.",
-      });
-      // Clear the hash from URL
+      // Clear the hash from URL since confirmation is no longer needed
       window.history.replaceState(null, '', window.location.pathname);
     }
   }, [toast]);

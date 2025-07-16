@@ -31,14 +31,7 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
         });
 
         if (error) {
-          // Handle specific error cases
-          if (error.message.includes('Email not confirmed')) {
-            toast({
-              title: "Email not confirmed",
-              description: "Please check your email and click the confirmation link before signing in.",
-              variant: "destructive",
-            });
-          } else if (error.message.includes('Invalid login credentials')) {
+          if (error.message.includes('Invalid login credentials')) {
             toast({
               title: "Login failed",
               description: "Invalid email or password. Please check your credentials and try again.",
@@ -59,9 +52,6 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
           // Navigation will happen automatically via useEffect when user state updates
         }
       } else {
-        // Get the current application URL for email redirect
-        const redirectUrl = `${window.location.origin}/auth`;
-        
         const { data, error } = await supabase.auth.signUp({
           email,
           password,
@@ -69,7 +59,6 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
             data: {
               full_name: fullName,
             },
-            emailRedirectTo: redirectUrl,
           },
         });
 
@@ -90,19 +79,10 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
             });
           }
         } else {
-          if (data.user && !data.session) {
-            // Email confirmation required
-            toast({
-              title: "Check your email!",
-              description: "We've sent you a confirmation link. Please check your email and click the link to activate your account.",
-            });
-          } else {
-            // Immediate sign in (if email confirmation is disabled)
-            toast({
-              title: "Account created!",
-              description: "Your account has been created and you're now signed in.",
-            });
-          }
+          toast({
+            title: "Account created!",
+            description: "Your account has been created and you're now signed in.",
+          });
         }
       }
     } catch (error) {
