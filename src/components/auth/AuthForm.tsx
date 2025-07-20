@@ -28,11 +28,13 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
 
     try {
       if (isLogin) {
+        console.log('Attempting login with email:', normalizedEmail);
         const { data, error } = await supabase.auth.signInWithPassword({
           email: normalizedEmail,
           password,
         });
 
+        console.log('Login response:', { data, error });
         if (error) {
           console.error('Login error:', error);
           if (error.message.includes('Invalid login credentials') || error.message.includes('invalid_credentials')) {
@@ -55,6 +57,7 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
             });
           }
         } else if (data.user) {
+          console.log('Login successful for user:', data.user.email);
           toast({
             title: "Welcome back!",
             description: "You have successfully logged in.",
