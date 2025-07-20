@@ -65,6 +65,7 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
           // Navigation will happen automatically via useEffect when user state updates
         }
       } else {
+        console.log('Attempting signup with email:', normalizedEmail);
         const { data, error } = await supabase.auth.signUp({
           email: normalizedEmail,
           password,
@@ -72,8 +73,11 @@ const AuthForm = ({ isLogin, onToggleMode }: AuthFormProps) => {
             data: {
               full_name: fullName,
             },
+            emailRedirectTo: `${window.location.origin}/`,
           },
         });
+
+        console.log('Signup response:', { data, error });
 
         if (error) {
           console.error('Signup error:', error);

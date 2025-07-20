@@ -12,17 +12,19 @@ import useEmailConfirmation from "@/components/auth/useEmailConfirmation";
 const Auth = () => {
   const [isLogin, setIsLogin] = useState(true);
   const navigate = useNavigate();
-  const { user } = useAuth();
+  const { user, isLoading } = useAuth();
 
   // Handle email confirmation on page load
   useEmailConfirmation();
 
   // Redirect if already authenticated
   useEffect(() => {
-    if (user) {
+    console.log('Auth page - user state changed:', user?.email, 'isLoading:', isLoading);
+    if (!isLoading && user) {
+      console.log('Redirecting authenticated user to home');
       navigate("/");
     }
-  }, [user, navigate]);
+  }, [user, isLoading, navigate]);
 
   const handleToggleMode = () => {
     setIsLogin(!isLogin);
