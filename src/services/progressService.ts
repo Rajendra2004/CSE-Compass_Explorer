@@ -32,35 +32,36 @@ export const progressService = {
 
     const today = new Date().toISOString().split('T')[0];
     
+    // Use upsert to handle duplicate entries gracefully
     const { data, error } = await supabase
       .from('user_streaks')
-      .select('*')
-      .eq('user_id', user.id)
-      .eq('streak_date', today)
+      .upsert({
+        user_id: user.id,
+        streak_date: today,
+      }, {
+        onConflict: 'user_id,streak_date',
+        ignoreDuplicates: false
+      })
+      .select()
       .single();
 
-    if (error && error.code !== 'PGRST116') {
-      console.error('Error fetching streak:', error);
-      return null;
-    }
-
-    if (!data) {
-      // Create today's streak record
-      const { data: newStreak, error: createError } = await supabase
+    if (error) {
+      console.error('Error upserting streak:', error);
+      
+      // If upsert failed, try to fetch existing record
+      const { data: existingData, error: fetchError } = await supabase
         .from('user_streaks')
-        .insert({
-          user_id: user.id,
-          streak_date: today,
-        })
-        .select()
+        .select('*')
+        .eq('user_id', user.id)
+        .eq('streak_date', today)
         .single();
 
-      if (createError) {
-        console.error('Error creating streak:', createError);
+      if (fetchError && fetchError.code !== 'PGRST116') {
+        console.error('Error fetching existing streak:', fetchError);
         return null;
       }
 
-      return newStreak;
+      return existingData || null;
     }
 
     return data;
