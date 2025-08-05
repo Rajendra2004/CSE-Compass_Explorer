@@ -17,7 +17,7 @@ const UserMenu = () => {
   const { user, signOut, isLoading } = useAuth();
   const { toast } = useToast();
 
-  console.log('UserMenu render - user:', user?.email, 'isLoading:', isLoading, 'userExists:', !!user);
+  console.log('UserMenu render - user:', user, 'isLoading:', isLoading, 'userExists:', !!user);
 
   const handleSignOut = async () => {
     try {

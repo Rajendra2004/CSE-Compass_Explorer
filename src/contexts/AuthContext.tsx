@@ -30,7 +30,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     // Set up auth state listener FIRST
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
-        console.log('Auth state changed:', event, session?.user?.email, 'Session exists:', !!session);
+        console.log('Auth state changed:', event, session?.user, 'Session exists:', !!session);
         
         // Handle different auth events
         if (event === 'SIGNED_IN') {
@@ -53,7 +53,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (error) {
         console.error('Error getting session:', error);
       } else {
-        console.log('Initial session check:', session?.user?.email, 'Session exists:', !!session);
+        console.log('Initial session check:', session?.user, 'Session exists:', !!session);
       }
       setSession(session);
       setUser(session?.user ?? null);
