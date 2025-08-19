@@ -183,7 +183,10 @@ export const progressService = {
 
     const { error } = await supabase
       .from('user_course_progress')
-      .upsert(updates);
+      .upsert(updates, {
+        onConflict: 'user_id,course_id',
+        ignoreDuplicates: false
+      });
 
     if (error) {
       console.error('Error updating course progress:', error);
