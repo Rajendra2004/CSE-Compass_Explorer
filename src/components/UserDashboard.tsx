@@ -13,6 +13,7 @@ const UserDashboard = () => {
   const [currentStreak, setCurrentStreak] = useState(0);
   const [todayStreak, setTodayStreak] = useState<UserStreak | null>(null);
   const [courseProgress, setCourseProgress] = useState<UserCourseProgress[]>([]);
+  const [dsaStats, setDsaStats] = useState({ solved: 0, attempted: 0 });
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -24,15 +25,17 @@ const UserDashboard = () => {
   const loadDashboardData = async () => {
     setIsLoading(true);
     try {
-      const [streak, todayData, allProgress] = await Promise.all([
+      const [streak, todayData, allProgress, dsaData] = await Promise.all([
         progressService.getCurrentStreak(),
         progressService.getTodayStreak(),
         progressService.getAllCourseProgress(),
+        progressService.getTodayDSAStats(),
       ]);
 
       setCurrentStreak(streak);
       setTodayStreak(todayData);
       setCourseProgress(allProgress);
+      setDsaStats(dsaData);
     } catch (error) {
       console.error('Error loading dashboard data:', error);
     } finally {
@@ -151,6 +154,24 @@ const UserDashboard = () => {
             <div className="text-center p-4 bg-orange-50 rounded-lg">
               <div className="text-2xl font-bold text-orange-600">{todayActivity.cn}</div>
               <div className="text-sm text-orange-800">CN Topics</div>
+            </div>
+          </div>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>DSA Progress</CardTitle>
+        </CardHeader>
+        <CardContent className="space-y-4">
+          <div className="grid sm:grid-cols-2 gap-4">
+            <div className="text-center p-4 bg-green-50 rounded-lg">
+              <div className="text-2xl font-bold text-green-600">{dsaStats.solved}</div>
+              <div className="text-sm text-green-800">Questions Solved Today</div>
+            </div>
+            <div className="text-center p-4 bg-blue-50 rounded-lg">
+              <div className="text-2xl font-bold text-blue-600">{dsaStats.attempted}</div>
+              <div className="text-sm text-blue-800">Questions Attempted Today</div>
             </div>
           </div>
         </CardContent>

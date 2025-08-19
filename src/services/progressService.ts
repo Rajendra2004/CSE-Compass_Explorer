@@ -85,6 +85,9 @@ export const progressService = {
         streak_date: today,
         ...updates,
         updated_at: new Date().toISOString(),
+      }, {
+        onConflict: 'user_id,streak_date',
+        ignoreDuplicates: false
       });
 
     if (error) {
@@ -93,6 +96,58 @@ export const progressService = {
     }
 
     return true;
+  },
+
+  // Update DSA question progress and streak
+  async updateDSAProgress(): Promise<boolean> {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return false;
+
+    const today = new Date().toISOString().split('T')[0];
+
+    // Get today's solved questions count
+    const { data: todayQuestions, error: questionsError } = await supabase
+      .from('user_question_progress')
+      .select('question_id, status')
+      .eq('user_id', user.id)
+      .gte('solved_at', today)
+      .in('status', ['solved', 'mastered']);
+
+    if (questionsError) {
+      console.error('Error fetching DSA progress:', questionsError);
+      return false;
+    }
+
+    const solvedCount = todayQuestions?.length || 0;
+
+    // Update streak with DSA progress
+    return await this.updateStreak({
+      dsa_questions_solved: solvedCount
+    });
+  },
+
+  // Get DSA stats for today
+  async getTodayDSAStats(): Promise<{ solved: number; attempted: number }> {
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) return { solved: 0, attempted: 0 };
+
+    const today = new Date().toISOString().split('T')[0];
+
+    const { data, error } = await supabase
+      .from('user_question_progress')
+      .select('status')
+      .eq('user_id', user.id)
+      .gte('last_attempted', today);
+
+    if (error) {
+      console.error('Error fetching today\'s DSA stats:', error);
+      return { solved: 0, attempted: 0 };
+    }
+
+    const solved = data?.filter(p => p.status === 'solved' || p.status === 'mastered').length || 0;
+    const attempted = data?.length || 0;
+
+    return { solved, attempted };
   },
 
   // Get current streak count

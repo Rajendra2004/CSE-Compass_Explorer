@@ -1,5 +1,6 @@
 
 import { supabase } from "@/integrations/supabase/client";
+import { progressService } from "@/services/progressService";
 
 export interface DSATopic {
   id: string;
@@ -126,29 +127,8 @@ export const dsaService = {
 
     // Update daily streak if question was solved
     if (status === 'solved' || status === 'mastered') {
-      await this.updateDailyStreak();
+      await progressService.updateDSAProgress();
     }
-  },
-
-  // Update daily streak for DSA
-  async updateDailyStreak(): Promise<void> {
-    const { data: { user } } = await supabase.auth.getUser();
-    if (!user) return;
-
-    const today = new Date().toISOString().split('T')[0];
-
-    const { error } = await supabase
-      .from('user_streaks')
-      .upsert({
-        user_id: user.id,
-        streak_date: today,
-        dsa_questions_solved: 1,
-      }, {
-        onConflict: 'user_id,streak_date',
-        ignoreDuplicates: false
-      });
-
-    if (error) throw error;
   },
 
   // Get user's overall DSA stats
