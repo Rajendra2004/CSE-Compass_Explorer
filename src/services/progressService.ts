@@ -153,6 +153,9 @@ export const progressService = {
         status: 'started',
         progress_percentage: 0,
         last_accessed: new Date().toISOString(),
+      }, {
+        onConflict: 'user_id,course_id',
+        ignoreDuplicates: false
       });
 
     if (error) {
