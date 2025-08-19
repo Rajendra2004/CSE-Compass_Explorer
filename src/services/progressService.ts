@@ -46,7 +46,9 @@ export const progressService = {
       .single();
 
     if (error) {
-      console.error('Error upserting streak:', error);
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error upserting streak:', error);
+      }
       
       // If upsert failed, try to fetch existing record
       const { data: existingData, error: fetchError } = await supabase
@@ -57,7 +59,9 @@ export const progressService = {
         .single();
 
       if (fetchError && fetchError.code !== 'PGRST116') {
-        console.error('Error fetching existing streak:', fetchError);
+        if (process.env.NODE_ENV === 'development') {
+          console.error('Error fetching existing streak:', fetchError);
+        }
         return null;
       }
 

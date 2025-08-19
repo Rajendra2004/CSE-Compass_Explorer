@@ -26,34 +26,19 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    console.log('AuthContext: Setting up auth listener');
-    // Set up auth state listener FIRST
+    // Set up auth state listener
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       (event, session) => {
-        console.log('Auth state changed:', event, session?.user, 'Session exists:', !!session);
-        
-        // Handle different auth events
-        if (event === 'SIGNED_IN') {
-          console.log('User signed in:', session?.user?.email);
-        } else if (event === 'SIGNED_OUT') {
-          console.log('User signed out');
-        } else if (event === 'TOKEN_REFRESHED') {
-          console.log('Token refreshed for user:', session?.user?.email);
-        }
-        
         setSession(session);
         setUser(session?.user ?? null);
         setIsLoading(false);
       }
     );
 
-    // THEN check for existing session
-    console.log('AuthContext: Checking for existing session');
+    // Check for existing session
     supabase.auth.getSession().then(({ data: { session }, error }) => {
-      if (error) {
+      if (error && process.env.NODE_ENV === 'development') {
         console.error('Error getting session:', error);
-      } else {
-        console.log('Initial session check:', session?.user, 'Session exists:', !!session);
       }
       setSession(session);
       setUser(session?.user ?? null);
@@ -61,16 +46,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     });
 
     return () => {
-      console.log('AuthContext: Cleaning up auth listener');
       subscription.unsubscribe();
     };
   }, []);
 
   const signOut = async () => {
-    console.log('Signing out user');
     const { error } = await supabase.auth.signOut();
     if (error) {
-      console.error('Error signing out:', error);
+      if (process.env.NODE_ENV === 'development') {
+        console.error('Error signing out:', error);
+      }
       throw error;
     }
   };
