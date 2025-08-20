@@ -17,6 +17,7 @@ import Auth from "./pages/Auth";
 import Admin from "./pages/Admin";
 import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
+import Chatbot from "./components/Chatbot";
 
 const queryClient = new QueryClient();
 
@@ -45,6 +46,7 @@ const App: React.FC = () => {
                         <Route path="/auth" element={<Auth />} />
                         <Route path="*" element={<NotFound />} />
                       </Routes>
+                      <Chatbot />
                     </>
                   } />
                 </Routes>

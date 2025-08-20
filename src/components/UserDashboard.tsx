@@ -7,6 +7,7 @@ import { Flame, BookOpen, Calendar, Trophy } from "lucide-react";
 import { progressService, UserCourseProgress, UserStreak } from "@/services/progressService";
 import { coursesData } from "@/data/coursesData";
 import { useAuth } from "@/contexts/AuthContext";
+import DashboardSkeleton from "./DashboardSkeleton";
 
 const UserDashboard = () => {
   const { user } = useAuth();
@@ -52,11 +53,7 @@ const UserDashboard = () => {
   }
 
   if (isLoading) {
-    return (
-      <div className="text-center py-12">
-        <p className="text-gray-600">Loading your dashboard...</p>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   const todayActivity = todayStreak ? {
