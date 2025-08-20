@@ -1,6 +1,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
+import { dsaService } from "@/services/dsaService";
 
 interface DSATopic {
   id: string;
@@ -84,22 +85,14 @@ export const useDSATopicById = (topicId: string) => {
         throw topicError;
       }
 
-      // Fetch questions for this topic
-      const { data: questions, error: questionsError } = await supabase
-        .from('dsa_questions')
-        .select('*')
-        .eq('topic_id', topicId)
-        .order('difficulty', { ascending: true });
-
-      if (questionsError) {
-        console.error('Error fetching topic questions:', questionsError);
-        throw questionsError;
-      }
+      // Use dsaService to get questions with proper typing
+      const questions = await dsaService.getQuestionsByTopic(topicId);
 
       console.log('Topic questions fetched:', questions?.length);
 
       return {
         ...topic,
+        difficulty: topic.difficulty as 'Easy' | 'Medium' | 'Hard',
         questions: questions || [],
       };
     },

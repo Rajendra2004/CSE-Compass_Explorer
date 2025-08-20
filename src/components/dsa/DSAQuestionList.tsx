@@ -1,24 +1,11 @@
 
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { ExternalLink, Clock, Zap, HelpCircle } from "lucide-react";
-
-interface DSAQuestion {
-  id: string;
-  title: string;
-  description: string;
-  difficulty: string;
-  leetcode_number?: number;
-  leetcode_url?: string;
-  company_tags?: string[];
-  concepts?: string[];
-  time_complexity?: string;
-  space_complexity?: string;
-  hints?: string[];
-  solution_approach?: string;
-}
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { HelpCircle } from "lucide-react";
+import DSAQuestionCard from "./DSAQuestionCard";
+import { dsaService, UserQuestionProgress, DSAQuestion } from "@/services/dsaService";
+import { useAuth } from "@/contexts/AuthContext";
 
 interface DSAQuestionListProps {
   questions: DSAQuestion[];
@@ -39,6 +26,52 @@ const getDifficultyColor = (difficulty: string) => {
 };
 
 const DSAQuestionList: React.FC<DSAQuestionListProps> = ({ questions, isLoading = false }) => {
+  const { user } = useAuth();
+  const [questionProgress, setQuestionProgress] = useState<Record<string, UserQuestionProgress>>({});
+  const [loadingProgress, setLoadingProgress] = useState(false);
+
+  // Load user progress for all questions
+  useEffect(() => {
+    const loadProgress = async () => {
+      if (!user || !questions.length) return;
+      
+      setLoadingProgress(true);
+      try {
+        const progressMap: Record<string, UserQuestionProgress> = {};
+        for (const question of questions) {
+          const progress = await dsaService.getUserQuestionProgress(question.id);
+          if (progress) {
+            progressMap[question.id] = progress;
+          }
+        }
+        setQuestionProgress(progressMap);
+      } catch (error) {
+        console.error('Error loading question progress:', error);
+      } finally {
+        setLoadingProgress(false);
+      }
+    };
+
+    loadProgress();
+  }, [user, questions]);
+
+  const handleProgressUpdate = async () => {
+    // Reload progress after update
+    if (!user || !questions.length) return;
+    
+    try {
+      const progressMap: Record<string, UserQuestionProgress> = {};
+      for (const question of questions) {
+        const progress = await dsaService.getUserQuestionProgress(question.id);
+        if (progress) {
+          progressMap[question.id] = progress;
+        }
+      }
+      setQuestionProgress(progressMap);
+    } catch (error) {
+      console.error('Error reloading question progress:', error);
+    }
+  };
   if (isLoading) {
     return (
       <div className="space-y-4">
@@ -104,112 +137,12 @@ const DSAQuestionList: React.FC<DSAQuestionListProps> = ({ questions, isLoading 
 
             <div className="space-y-4">
               {difficultyQuestions.map((question, index) => (
-                <Card key={question.id} className="hover:shadow-md transition-shadow">
-                  <CardHeader className="pb-3">
-                    <div className="flex items-start justify-between">
-                      <div className="flex-1">
-                        <div className="flex items-center gap-3 mb-2">
-                          <CardTitle className="text-lg font-semibold text-gray-900">
-                            {question.leetcode_number && (
-                              <span className="text-blue-600 mr-2">
-                                #{question.leetcode_number}
-                              </span>
-                            )}
-                            {question.title}
-                          </CardTitle>
-                          <Badge className={getDifficultyColor(question.difficulty)}>
-                            {question.difficulty}
-                          </Badge>
-                        </div>
-                        
-                        {question.description && (
-                          <p className="text-gray-600 text-sm leading-relaxed">
-                            {question.description}
-                          </p>
-                        )}
-                      </div>
-                      
-                      {question.leetcode_url && (
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          className="ml-4 flex-shrink-0"
-                          asChild
-                        >
-                          <a 
-                            href={question.leetcode_url} 
-                            target="_blank" 
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-2"
-                          >
-                            <ExternalLink className="h-4 w-4" />
-                            LeetCode
-                          </a>
-                        </Button>
-                      )}
-                    </div>
-                  </CardHeader>
-                  
-                  <CardContent className="pt-0">
-                    <div className="space-y-4">
-                      {/* Concepts and Company Tags */}
-                      <div className="flex flex-wrap gap-2">
-                        {question.concepts?.map((concept, idx) => (
-                          <Badge key={idx} variant="secondary" className="text-xs">
-                            {concept}
-                          </Badge>
-                        ))}
-                        {question.company_tags?.slice(0, 3).map((company, idx) => (
-                          <Badge key={idx} variant="outline" className="text-xs text-blue-600 border-blue-200">
-                            {company}
-                          </Badge>
-                        ))}
-                      </div>
-
-                      {/* Complexity Information */}
-                      {(question.time_complexity || question.space_complexity) && (
-                        <div className="flex items-center gap-4 text-sm text-gray-600">
-                          {question.time_complexity && (
-                            <div className="flex items-center gap-1">
-                              <Clock className="h-4 w-4" />
-                              <span>Time: {question.time_complexity}</span>
-                            </div>
-                          )}
-                          {question.space_complexity && (
-                            <div className="flex items-center gap-1">
-                              <Zap className="h-4 w-4" />
-                              <span>Space: {question.space_complexity}</span>
-                            </div>
-                          )}
-                        </div>
-                      )}
-
-                      {/* Solution Approach */}
-                      {question.solution_approach && (
-                        <div className="bg-blue-50 p-3 rounded-lg">
-                          <h4 className="text-sm font-medium text-blue-900 mb-1">Solution Approach</h4>
-                          <p className="text-sm text-blue-800">{question.solution_approach}</p>
-                        </div>
-                      )}
-
-                      {/* Hints */}
-                      {question.hints && question.hints.length > 0 && (
-                        <details className="group">
-                          <summary className="cursor-pointer text-sm font-medium text-gray-700 hover:text-gray-900">
-                            💡 Show Hints ({question.hints.length})
-                          </summary>
-                          <div className="mt-2 space-y-1">
-                            {question.hints.map((hint, idx) => (
-                              <div key={idx} className="text-sm text-gray-600 bg-yellow-50 p-2 rounded border-l-2 border-yellow-200">
-                                <strong>Hint {idx + 1}:</strong> {hint}
-                              </div>
-                            ))}
-                          </div>
-                        </details>
-                      )}
-                    </div>
-                  </CardContent>
-                </Card>
+                <DSAQuestionCard
+                  key={question.id}
+                  question={question}
+                  progress={questionProgress[question.id]}
+                  onProgressUpdate={handleProgressUpdate}
+                />
               ))}
             </div>
           </div>

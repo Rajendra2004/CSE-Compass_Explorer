@@ -40,11 +40,30 @@ const CourseDetail = () => {
       const progress = await progressService.getCourseProgress(courseId);
       if (progress) {
         setCourseProgress(progress);
-        setIsLearningStarted(true);
+        setIsLearningStarted(progress.status === 'in_progress' || progress.status === 'completed');
+        
         // Load completed topics from localStorage (topics are still stored locally for granular tracking)
         const savedProgress = localStorage.getItem(`course-progress-${courseId}`);
         if (savedProgress) {
           setCompletedTopics(JSON.parse(savedProgress));
+        }
+      } else {
+        // Check if user has local progress but no database record
+        const savedProgress = localStorage.getItem(`course-progress-${courseId}`);
+        const savedStarted = localStorage.getItem(`course-started-${courseId}`);
+        
+        if (savedProgress) {
+          setCompletedTopics(JSON.parse(savedProgress));
+        }
+        if (savedStarted) {
+          const started = JSON.parse(savedStarted);
+          setIsLearningStarted(started);
+          
+          // If user has local progress, sync it to database
+          if (started && savedProgress) {
+            const topics = JSON.parse(savedProgress);
+            await saveProgress(topics, started);
+          }
         }
       }
     } catch (error) {
