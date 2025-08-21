@@ -45,7 +45,18 @@ serve(async (req) => {
     });
 
     if (!response.ok) {
-      throw new Error(`OpenAI API error: ${response.status}`);
+      let details = '';
+      try {
+        const errData = await response.json();
+        details = errData.error?.message || JSON.stringify(errData);
+      } catch (_) {
+        try { details = await response.text(); } catch (_) { /* ignore */ }
+      }
+      console.error('OpenAI API error details:', details);
+      return new Response(JSON.stringify({ error: `OpenAI API error: ${response.status}`, details }), {
+        status: 500,
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
     }
 
     const data = await response.json();
