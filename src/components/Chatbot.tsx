@@ -33,14 +33,20 @@ const Chatbot = () => {
         body: { message: userMessage }
       });
 
-      if (error) throw error;
+      if (error) {
+        const details = (data as any)?.details || (data as any)?.error || error.message || 'Unknown error';
+        throw new Error(details);
+      }
 
-      setMessages(prev => [...prev, { role: 'assistant', content: data.reply }]);
-    } catch (error) {
+      const reply = (data as any)?.reply || 'Sorry, I could not generate a response.';
+      setMessages(prev => [...prev, { role: 'assistant', content: reply }]);
+    } catch (error: any) {
       console.error('Chatbot error:', error);
       toast({
-        title: "Error",
-        description: "Failed to get response. Please try again.",
+        title: "Chatbot error",
+        description: typeof error?.message === 'string' && error.message.includes('401')
+          ? "Invalid OpenAI API key. Please update your key and try again."
+          : (error?.message || "Failed to get response. Please try again."),
         variant: "destructive",
       });
     } finally {
